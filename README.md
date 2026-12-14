@@ -4,7 +4,7 @@ MCAT Lens is a student-directed, predominantly AI-generated project for offline-
 
 This initial source-preview candidate contains **LensCore**, a dependency-free Swift package for constraint-based task scheduling, plan validation and descriptive study analytics, plus a command-line demo and regression tests. The native macOS application is not included on main. The separately named `staging/native-preview` branch is an unfinished source reference only, not a second release, an installable application or a validated workspace. Do not run it with real data. Its [native preparation notes](https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/staging/native-preview/docs/NATIVE_PREVIEW.md) document the release blockers.
 
-**Status: developer-alpha candidate (unreleased).** The portable source is intended for experimentation and selective reuse, not production deployment or real-data native use. The application itself is not publicly released. Expect bugs, incomplete verification and possible breaking API changes. MIT has been selected for material the contributors have rights to license; see [LICENSE](LICENSE) and the provenance limits below. Final publication review remains pending.
+**Status: public experimental developer-alpha source (no versioned release yet).** The portable source is intended for experimentation and selective reuse, not production deployment or real-data native use. The application itself is not publicly released. Expect bugs, incomplete verification and possible breaking API changes. MIT has been selected for material the contributors have rights to license; see [LICENSE](LICENSE) and the provenance limits below. A separate AI publication review approved source visibility; it did not approve native execution, real-data use or production readiness.
 
 ## How this project was made
 
@@ -35,7 +35,7 @@ swift test --disable-xctest -j 4
 swift run LensDemo
 ```
 
-Use `swift test -j 4` if the installed toolchain supports Swift Testing without the explicit XCTest switch. See [verification](docs/VERIFICATION.md).
+Use `swift test -j 4` if the installed toolchain supports Swift Testing without the explicit XCTest switch. See [verification](docs/VERIFICATION.md). To integrate the library without copying source, see the [revision-pinned SwiftPM consumer example](docs/LENSCORE.md#using-lenscore-from-another-swift-package). Remote dependency resolution remains unverified.
 
 ## Reuse outside the MCAT
 
@@ -77,8 +77,8 @@ Read the [API contracts and examples](docs/LENSCORE.md), [regression tests](prot
 The priority is useful, reliable software rather than feature count or rapid AI-generated code. The current order is:
 
 1. Improve the primary study application based on meaningful learning and usability feedback.
-2. Complete portable provenance and privacy review and meaningful API reliability fixes; MIT has been selected.
-3. Publish a small, documented developer-alpha source release after approval, without waiting for the entire native application.
+2. Maintain the reviewed portable source, address meaningful [open issues](https://github.com/CertifiedRicePicker/MCAT-Lens-Open/issues) and preserve MIT/provenance disclosures.
+3. Verify remote package consumption and publish a small versioned portable developer alpha without waiting for the native application.
 4. Prepare the isolated native source preview: resolve workspace, diagnostics and packaging blockers; verify on macOS.
 5. Use actual feedback to guide reusable component extraction, bug fixes and measured performance improvements.
 
@@ -88,11 +88,11 @@ This is an intended sequence, not a release-date promise. See [current known iss
 
 The project uses incremental, reviewed source promotion rather than an automatic mirror of development history. Only useful accepted changes, necessary tests, dependency notices and sanitized documentation are candidates for transfer. Compare component source, retain public-compatible adaptations, check rights and privacy, run proportionate verification, and publish clear release notes and limitations. Keep experimental work separate from accepted releases. Do not copy personal data, operational records, secrets, or private commit history. A stable portable package should not be held back by unfinished native features.
 
-External contributions, once publication is complete, should follow the [contribution guide](CONTRIBUTING.md), [agent instructions](AGENTS.md) and [community conduct](CODE_OF_CONDUCT.md), and be evaluated on their merits before integration.
+External contributions should follow the [contribution guide](CONTRIBUTING.md), [agent instructions](AGENTS.md) and [community conduct](CODE_OF_CONDUCT.md), and be evaluated on their merits before integration.
 
 ## License, dependencies and feedback
 
-[MIT](LICENSE) applies to material the contributors have rights to license. The notice identifies project contributors, not an assertion that the human maintainer manually authored the code or that every AI output is copyrightable. Third-party material remains subject to its own rights and notices; provenance review is ongoing. The portable package declares no external Swift package dependencies; Swift/Foundation and the toolchain have their own terms. The unaccepted native preview uses external GRDB and separately reviewed fixtures, not included on main.
+[MIT](LICENSE) applies to material the contributors have rights to license. The notice identifies project contributors, not an assertion that the human maintainer manually authored the code or that every AI output is copyrightable. Third-party material remains subject to its own rights and notices; provenance review is ongoing. The portable package declares no external Swift package dependencies; Swift/Foundation and the toolchain have their own terms. The unaccepted native preview uses external GRDB and fixtures whose content, metadata and redistribution-rights review is still pending. Neither GRDB source nor the PDF fixtures are included in this repository.
 
 If a component helps your project, a voluntary GitHub star, non-sensitive issue, link or example of reuse is welcome, but not required by the license. No runtime tracking or telemetry is included in the portable package. Support is best effort; no response or long-term maintenance guarantee. See [security reporting](SECURITY.md) and [release history](CHANGELOG.md).
 

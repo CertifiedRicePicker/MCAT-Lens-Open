@@ -72,6 +72,18 @@ Read the [API contracts and examples](docs/LENSCORE.md), [regression tests](prot
 
 **Examples of intended reuse:** personal task planning, weekly capacity allocation, project deadlines, work/study schedules, transparent learning analytics and deterministic validation. The planned native source preview also covers SwiftUI/AppKit interfaces, PDFKit reading progress, SQLite/GRDB persistence and backup/restore, and study-session tracking with interruption recovery. These native components are not part of the portable package and are not yet accepted for public release.
 
+## Roadmap and known issues
+
+The priority is useful, reliable software rather than feature count or rapid AI-generated code. The current order is:
+
+1. Improve the primary study application based on meaningful learning and usability feedback.
+2. Complete the portable library's licensing, provenance, privacy review and meaningful API reliability fixes.
+3. Publish a small, documented initial library release after approval, without waiting for the entire native application.
+4. Prepare the isolated native source preview: resolve workspace, diagnostics and packaging blockers; verify on macOS.
+5. Use actual feedback to guide reusable component extraction, bug fixes and measured performance improvements.
+
+This is an intended sequence, not a release-date promise. See [current known issues and release readiness](docs/VERIFICATION.md#current-known-issues-and-release-readiness--december-14-2026) and [verification evidence](docs/VERIFICATION.md) for what passed, what remains unresolved and how findings should be checked.
+
 ## Release and update policy
 
 The project uses incremental, reviewed source promotion rather than an automatic mirror of development history. Only useful accepted changes, necessary tests, dependency notices and sanitized documentation are candidates for transfer. Compare component source, retain public-compatible adaptations, check rights and privacy, run proportionate verification, and publish clear release notes and limitations. Keep experimental work separate from accepted releases. Do not copy personal data, operational records, secrets, or private commit history. A stable portable package should not be held back by unfinished native features.

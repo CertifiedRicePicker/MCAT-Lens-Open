@@ -1,10 +1,18 @@
 # MCAT Lens Open
 
-MCAT Lens is a student-led, AI-assisted project for offline-first, local-first study software. Its goal is to help learners plan work, track study sessions and evaluate progress using transparent, deterministic calculations rather than opaque AI-generated scores. The project also aims to make useful components reusable in unrelated productivity, scheduling and education applications.
+MCAT Lens is a student-directed, predominantly AI-generated project for offline-first, local-first study software. Its goal is to help learners plan work, track study sessions and evaluate progress using transparent, deterministic calculations rather than opaque AI-generated scores. The project also aims to make useful components reusable in unrelated productivity, scheduling and education applications.
 
 This initial source-preview candidate contains **LensCore**, a dependency-free Swift package for constraint-based task scheduling, plan validation and descriptive study analytics, plus a command-line demo and regression tests. The native macOS application is not yet included on main.
 
 **Status:** preparation / unreleased. The reuse license has not yet been approved. Do not treat this as a stable API, an installable app, or an open-source release until licensing and verification are complete.
+
+## How this project was made
+
+The project was initiated by a student with no programming background, as a multi-AI "vibe coding" experiment. Multiple AI systems generated and revised much of the source code, tests and documentation and helped inspect and coordinate the work. The human maintainer directs the project, makes decisions and provides feedback; they do not claim to have personally written the code or to be a professional software engineer. Git commit attribution identifies the account recording a change, not necessarily the person or AI that authored its contents. Exact per-line or per-model attribution is not available.
+
+AI-generated code and AI review can contain errors, including errors shared between contributors and their tests. This is not a professionally audited or production-certified product. Evaluate the implementation, evidence, license status and suitability for your use rather than relying on AI agreement, commit counts or the maintainer's credentials. Corrections and reproducible criticism are welcome.
+
+This disclosure concerns development provenance, not runtime behavior: the portable package performs deterministic local calculations without an AI model or service.
 
 ## What LensCore does
 
@@ -74,6 +82,6 @@ External contributions, once licensing and publication are complete, should foll
 
 The allocator is a deadline-aware greedy baseline, not an optimal solver. Unplaced work is not proof of infeasibility. Day indices are caller-provided. Statistical intervals assume suitable comparable trials; exam summaries are descriptive rather than predictions, and intervention thresholds are illustrative and unvalidated.
 
-No MCAT score improvement is promised. This independent project is not affiliated with or endorsed by exam or study-material providers. Demo/test values are fabricated; no commercial study materials are distributed.
+Known edge cases and the scope of the latest source review are recorded in [verification](docs/VERIFICATION.md). No runtime performance superiority, comprehensive security audit or educational effectiveness has been established. No MCAT score improvement is promised. This independent project is not affiliated with or endorsed by exam or study-material providers. Demo/test values are fabricated; no commercial study materials are distributed.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). The native application will be evaluated separately; this package does not require it.

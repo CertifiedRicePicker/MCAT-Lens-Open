@@ -1,0 +1,39 @@
+# LensCore contracts
+
+## Planning
+
+Day indices must be unique nonnegative integers. Capacity and reservations are nonnegative minutes. A full-rest day has zero flexible capacity. Reservations above capacity or on rest days produce warnings/conflicts; the allocator does not remove protected commitments.
+
+Task IDs must be unique and nonempty. Supply positive outstanding minutes, inclusive earliest/deadline indices, priority and splittability. Earlier deadlines first; higher numeric priority breaks deadline ties; atomic tasks precede splittable tasks at equal deadline and priority; IDs break remaining ties. Placement proceeds by ascending day index. Atomic tasks must fit in one day. Outstanding unplaced minutes are reported explicitly.
+
+When calling `validateStudyPlan` or `previewStudyDayChange`, provide unique protected commitment IDs distinct from flexible task IDs, exactly accounting for daily reserved minutes. Accepted allocations and remainders must reconcile to each flexible task. For a split task, use a separate stable ID for its outstanding portion.
+
+## Preview example
+
+```swift
+import LensCore
+let days = [Day(index: 0, capacity: 100, reserved: 60)]
+let commitments = [
+    StudyCommitment(id: "fixed-meeting", day: 0, minutes: 60, kind: .locked)
+]
+let tasks = [
+    LensCore.Task(id: "research", minutes: 40, earliest: 0, deadline: 0, priority: 1)
+]
+let accepted = try plan(days: days, tasks: tasks)
+let preview = try previewStudyDayChange(
+    days: days, tasks: tasks, accepted: accepted,
+    commitments: commitments,
+    change: StudyDayChange(day: 0, capacity: 75)
+)
+print(preview.original.allocations) // research: 40 minutes
+print(preview.proposed.allocations) // research: 15 minutes
+print(preview.proposed.unplaced)    // research: 25 minutes
+```
+
+The original remains unchanged. The caller owns review, approval, persistence and rejection. Suppress unchanged effective edits at the application boundary if a no-op should not trigger reallocation. Greedy placement may leave work unplaced when another ordering fits. This is a day-total model, not a calendar, dependency solver or proof of feasibility. It does not model time zones or real study records.
+
+## Descriptive analytics
+
+Combine eligible counts, not averaged percentages. Empty rates are unknown. Wilson intervals apply only when binomial assumptions are appropriate; correlated or mixed-condition study observations require caution. Percentage-point change and relative change are distinct. Duration estimates are simple exponential updates, not calibrated forecasts. Exam benchmarks use two to three recent eligible first-attempt exams under standard conditions; the range is observed, not predicted. Intervention rules are examples, not validated thresholds.
+
+There is no persistence, network access, UI or background process in this package. The caller owns provenance, external input validation and application state.

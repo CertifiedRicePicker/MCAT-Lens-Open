@@ -4,7 +4,7 @@ The portable package on main remains independent. The Mac application uses AppKi
 
 ## Development provenance
 
-This is a student-directed, predominantly AI-generated project initiated without a programming background. Multiple AI systems generated and revised much of the source, tests and documentation. The maintainer does not claim personal code authorship or professional software engineering credentials. This candidate has not been independently professionally audited. See the current main README and contribution guide for the full AI-development disclosure; older branch documentation predates those updates. Reconcile the current main documentation before any native promotion.
+This is a student-directed, predominantly AI-generated project initiated without a programming background. Multiple AI systems generated and revised much of the source, tests and documentation. The maintainer does not claim personal code authorship or professional software engineering credentials. This candidate has not been independently professionally audited. See the current main README and contribution guide for the full AI-development disclosure; the current main community and verification documentation has been incorporated into this branch. Reconcile future updates before native promotion.
 
 ## Intent and scope
 
@@ -14,13 +14,13 @@ Preserve original source and native tests except for the narrow public-preview a
 
 The two sample PDF binaries were not transferred. Inspect their actual content and metadata and confirm redistribution rights before any inclusion. Verify exact hashes and sizes listed in SyntheticPDFs.swift; do not weaken checks or substitute undocumented fixtures. If necessary, generate reviewed new fixtures and adjust only dependent test expectations with independent review.
 
-GRDB.swift is external, not vendored. The native manifest expects a clean checkout in Vendor/GRDB.swift at v7.12.1, commit ba709ef3c4976c5bde0eea7e997d6a7e31ac1c8d; preserve its upstream MIT notice. Swift tools 6.1 / declared macOS 14 minimum. No implicit downloads or installations. Prepare a narrow preview-only packaging helper based on the established build script, with distinct identity, marker, signature, verified sample hashes, exact dependency pin, no personal flags, no overwrite of existing bundles and no implicit launch. Review workspace confinement for explicit backup selection and incompatible restore before GUI use. No personal data access; generated data only.
+GRDB.swift is external, not vendored. The native manifest expects a clean checkout in Vendor/GRDB.swift at v7.12.1, commit ba709ef3c4976c5bde0eea7e997d6a7e31ac1c8d; preserve its upstream MIT notice: https://github.com/groue/GRDB.swift/blob/ba709ef3c4976c5bde0eea7e997d6a7e31ac1c8d/LICENSE (exact upstream license blob 550890c8912ca08ff000249777b9eeb46411f189). GRDB source is not included here. Swift tools 6.1 / declared macOS 14 minimum. No implicit downloads or installations. Prepare a narrow preview-only packaging helper based on the established build script, with distinct identity, marker, signature, verified sample hashes, exact dependency pin, no personal flags, no overwrite of existing bundles and no implicit launch. Review workspace confinement for explicit backup selection and incompatible restore before GUI use. No personal data access; generated data only.
 
 ## Acceptance
 
 Verify exact source diff and full reachable history for publication, including this branch. Independently review the workspace/launcher adaptation and test it with synthetic folders: old fixture/pilot/personal names and markers rejected; missing/invalid roots, competing owner and mismatched receipt rejected; successful fresh and reopened preview; no unintended private store access. Retain existing regression tests; add focused tests for the new preview namespace. Run native full default-parallel suite and the portable tests when relevant, verify artifact and perform a bounded synthetic GUI walkthrough of Reader, session and record totals, local Tutor, planner, compatible backup/restore and normal quit. Do not launch any actual personal app. No claims of verified compatibility, privacy guarantees, notarization or installability before evidence and separate owner release approval.
 
-The unaccepted timer feature, account-specific QA seeder/activation scripts, private logs and operational history remain excluded. No license or public publication authorized by this branch.
+The unaccepted timer feature, account-specific QA seeder/activation scripts, private logs and operational history remain excluded. MIT has been selected for project material the contributors have rights to license; see LICENSE and the main provenance disclosure. This branch does not authorize application release or public visibility.
 
 ## Source-review findings — December 14, 2026
 

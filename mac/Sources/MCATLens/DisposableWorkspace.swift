@@ -32,8 +32,11 @@ final class DisposableWorkspace {
 
   deinit { close(descriptor) }
 
-  static func acquire(path: String?, build: URL, pilot: Bool) throws -> DisposableWorkspace {
-    let mode = pilot ? "pilot" : "fixture"
+  static func acquire(
+    path: String?, build: URL, pilot: Bool, openPreview: Bool = false
+  ) throws -> DisposableWorkspace {
+    guard !openPreview || !pilot else { throw invalid }
+    let mode = openPreview ? "open-preview" : (pilot ? "pilot" : "fixture")
     guard let path, path.hasPrefix("/") else { throw invalid }
     let folder = URL(fileURLWithPath: path, isDirectory: true)
     let build = build.standardizedFileURL

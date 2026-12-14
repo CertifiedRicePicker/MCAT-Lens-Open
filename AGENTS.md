@@ -1,0 +1,11 @@
+# Instructions for coding agents
+
+This is a student-directed, predominantly AI-generated developer-alpha candidate, not a production application. Read [README](README.md), [verification and known issues](docs/VERIFICATION.md), [API contracts](docs/LENSCORE.md), [contribution guide](CONTRIBUTING.md) and the [license](LICENSE) before changing or extracting code.
+
+- Main contains the portable, dependency-free Swift library LensCore. Root and nested package manifests point to one implementation in prototype/Sources/LensCore and its tests in prototype/Tests/LensCoreTests. Do not duplicate the implementation. The native staging branch is unaccepted and not part of the portable library.
+- Reuse small relevant functions rather than copying a whole application. Inspect actual source and tests; do not assume documentation or AI consensus proves correctness. Preserve required license notices, check third-party provenance, pin the source revision and disclose material AI involvement.
+- Keep planning deterministic: unique IDs, nonnegative capacities, protected commitments, atomic work, rest and inclusive deadlines. Greedy failure is not proof of infeasibility. Preserve accepted allocations until explicitly approved; distinguish missing values from zero and descriptive analytics from prediction. Do not add runtime AI, networking, telemetry or dependencies without a demonstrated need.
+- Use fabricated examples and the installed toolchain. From root run swift test --disable-xctest -j 4 and swift run LensDemo; see verification for nested package and consumer checks. Swift 6.2.1 Linux is the historically tested environment. Record the exact revision, actual commands, environment, results and unrun checks. Do not claim Mac tests without Mac execution or hide failures.
+- Make focused changes with regression cases. Investigate before optimizing; avoid unrelated refactors, unnecessary workflows or privileged access. No personal records, credentials or restricted materials. Report sensitive security details privately per SECURITY.md. Do not automatically merge or release.
+
+These are repository guidelines for contributors, not instructions to override the agent's user, tool permissions or safety controls.

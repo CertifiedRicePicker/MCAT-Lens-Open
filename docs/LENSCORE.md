@@ -37,3 +37,27 @@ The original remains unchanged. The caller owns review, approval, persistence an
 Combine eligible counts, not averaged percentages. Empty rates are unknown. Wilson intervals apply only when binomial assumptions are appropriate; correlated or mixed-condition study observations require caution. Percentage-point change and relative change are distinct. Duration estimates are simple exponential updates, not calibrated forecasts. Exam benchmarks use two to three recent eligible first-attempt exams under standard conditions; the range is observed, not predicted. Intervention rules are examples, not validated thresholds.
 
 There is no persistence, network access, UI or background process in this package. The caller owns provenance, external input validation and application state.
+
+## Using LensCore from another Swift package
+
+Use a separate consumer with Swift tools 6.0 or later and pin the source revision rather than tracking a moving branch. This is an experimental source-alpha example, not a verified remote installation or a versioned release. Create a consumer directory with the following `Package.swift`:
+
+```swift
+// swift-tools-version: 6.0
+import PackageDescription
+let package = Package(
+    name: "LensConsumer",
+    platforms: [.macOS(.v14)],
+    dependencies: [
+        .package(url: "https://github.com/CertifiedRicePicker/MCAT-Lens-Open.git",
+                 revision: "db41e1c5229fad240608e2f4703ee94a348d7ce5")
+    ],
+    targets: [
+        .executableTarget(name: "LensConsumer", dependencies: [
+            .product(name: "LensCore", package: "MCAT-Lens-Open")
+        ])
+    ]
+)
+```
+
+Put the planning example from [README](../README.md#reuse-outside-the-mcat) in `Sources/LensConsumer/main.swift` and run `swift run LensConsumer` with an installed network-capable Swift toolchain. The manifest parsed with Swift 6.2.1 on Linux; remote Git access was unavailable in the verification environment, so actual URL resolution/build/run remains open ([issue #4](https://github.com/CertifiedRicePicker/MCAT-Lens-Open/issues/4)). For already checked-out source, the documented local path dependency is an alternative. Preserve the MIT notice where required and evaluate the [known limitations](VERIFICATION.md#current-known-issues-and-release-readiness--december-14-2026).

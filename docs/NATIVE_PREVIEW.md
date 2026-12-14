@@ -20,7 +20,7 @@ GRDB.swift is external, not vendored. The native manifest expects a clean checko
 
 Verify exact source diff and full reachable history for publication, including this branch. Independently review the workspace/launcher adaptation and test it with synthetic folders: old fixture/pilot/personal names and markers rejected; missing/invalid roots, competing owner and mismatched receipt rejected; successful fresh and reopened preview; no unintended private store access. Retain existing regression tests; add focused tests for the new preview namespace. Run native full default-parallel suite and the portable tests when relevant, verify artifact and perform a bounded synthetic GUI walkthrough of Reader, session and record totals, local Tutor, planner, compatible backup/restore and normal quit. Do not launch any actual personal app. No claims of verified compatibility, privacy guarantees, notarization or installability before evidence and separate owner release approval.
 
-The unaccepted timer feature, account-specific QA seeder/activation scripts, private logs and operational history remain excluded. MIT has been selected for project material the contributors have rights to license; see LICENSE and the main provenance disclosure. This branch does not authorize application release or public visibility.
+The unaccepted timer feature, account-specific QA seeder/activation scripts, private logs and operational history remain excluded. MIT has been selected for project material the contributors have rights to license; see LICENSE and the main provenance disclosure. Public source visibility was approved separately on December 14, 2026. This branch remains an unaccepted source reference and does not authorize application release, execution with real data or personal activation.
 
 ## Source-review findings — December 14, 2026
 
@@ -35,3 +35,6 @@ For the restore regression use fabricated in-workspace and external sentinels, i
 ## Ongoing source promotion
 
 Keep the portable main branch stable while this candidate is repaired. Transfer only useful accepted source, tests and necessary sanitized documentation as explicit file-level changes into this repository's independent history. Reuse identical files; do not mirror private branches, commit history, operational records, credentials, user data or generated personal artifacts. Public-facing examples must be fabricated and dependencies and fixtures must have redistribution rights. Check changed blobs, every reachable branch/history before initial visibility change, and exact candidate verification before promotion. Do not claim native execution from earlier tests of a different launcher.
+
+
+**Additional source-review observation (December 14, 2026):** The independent publication review noted that fixture validation does not establish a boundary against inspecting file bytes before fingerprint acceptance. Include that boundary in native acceptance; source visibility does not resolve it. No native execution or repair was performed in the publication follow-up.

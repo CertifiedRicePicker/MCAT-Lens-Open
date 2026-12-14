@@ -2,6 +2,10 @@
 
 The portable package on main remains independent. The Mac application uses AppKit, SwiftUI, PDFKit and GRDB. This branch is a source proposal; it has not been compiled, run or independently accepted.
 
+## Development provenance
+
+This is a student-directed, predominantly AI-generated project initiated without a programming background. Multiple AI systems generated and revised much of the source, tests and documentation. The maintainer does not claim personal code authorship or professional software engineering credentials. This candidate has not been independently professionally audited. See the current main README and contribution guide for the full AI-development disclosure; older branch documentation predates those updates. Reconcile the current main documentation before any native promotion.
+
 ## Intent and scope
 
 Preserve original source and native tests except for the narrow public-preview adaptation. The manifest omits the QA seeder. The launcher uses bundle ID `local.mcatlens.open.preview` and declared mode `development`; legacy acceptance/personal flags are compile-time errors. The supported preview requires `LENS_OPEN_PREVIEW_ROOT`, a private direct child of the preview bundle's own build directory named `lens-open-preview-...`, containing the marker `.lens-disposable` with text `open-preview\n`. Reuse the existing directory lock, SQLite identity and receipt checks. No Application Support fallback. Real clock, synthetic planner, sample PDF restriction. This is intended isolation in the supported build, not a sandbox for arbitrary modified source. Existing generic personal-mode reference code/tests do not authorize using that mode.

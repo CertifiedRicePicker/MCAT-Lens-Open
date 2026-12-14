@@ -1,6 +1,8 @@
 # MCAT Lens Open
 
-A student-led, AI-assisted project for transparent, local-first study tools. This initial source-preview candidate contains **LensCore**, a dependency-free Swift library for planning and descriptive study analytics, plus a command-line demo and tests. The native macOS application is not yet included.
+MCAT Lens is a student-led, AI-assisted project for offline-first, local-first study software. Its goal is to help learners plan work, track study sessions and evaluate progress using transparent, deterministic calculations rather than opaque AI-generated scores. The project also aims to make useful components reusable in unrelated productivity, scheduling and education applications.
+
+This initial source-preview candidate contains **LensCore**, a dependency-free Swift package for constraint-based task scheduling, plan validation and descriptive study analytics, plus a command-line demo and regression tests. The native macOS application is not yet included on main.
 
 **Status:** preparation / unreleased. The reuse license has not yet been approved. Do not treat this as a stable API, an installable app, or an open-source release until licensing and verification are complete.
 
@@ -46,6 +48,27 @@ print(result.unplaced)    // no remainder
 ```
 
 The qualified name `LensCore.Task` distinguishes it from Swift concurrency's Task. See [planning contracts](docs/LENSCORE.md) for a preview example. The root manifest uses the original source/test directories under `prototype/`; the nested manifest remains for application compatibility. No source duplication.
+
+## Component map for developers and AI coding agents
+
+Start with the relevant source and tests instead of copying an entire application. The following APIs are present in the portable package on main.
+
+| Problem | Entry point | Source |
+| --- | --- | --- |
+| Deadline-aware task scheduling with capacity, priorities, protected commitments and atomic/splittable tasks | `Day`, `Task`, `plan(days:tasks:)` | [Core.swift](prototype/Sources/LensCore/Core.swift) |
+| Validate an accepted allocation; preview a capacity or rest-day edit without mutating it | `validateStudyPlan`, `previewStudyDayChange` | [StudyDayPreview.swift](prototype/Sources/LensCore/StudyDayPreview.swift) |
+| Weighted accuracy, Wilson intervals, percentage-point and relative changes | `Counts`, `percentagePointChange`, `relativeChange` | [Core.swift](prototype/Sources/LensCore/Core.swift) |
+| Simple duration estimates, descriptive exam benchmarks and example intervention heuristics | `nextDurationEstimate`, `benchmark`, `intervention` | [Core.swift](prototype/Sources/LensCore/Core.swift) |
+
+Read the [API contracts and examples](docs/LENSCORE.md), [regression tests](prototype/Tests/LensCoreTests) and [verification evidence](docs/VERIFICATION.md). Inspect the implementation and run the relevant tests against your own requirements before adapting it. The planner is a heuristic, not an optimal constraint solver; analytics are descriptive, not calibrated predictions. Respect the license status above; this preparation repository does not yet grant a reuse license.
+
+**Examples of intended reuse:** personal task planning, weekly capacity allocation, project deadlines, work/study schedules, transparent learning analytics and deterministic validation. The planned native source preview also covers SwiftUI/AppKit interfaces, PDFKit reading progress, SQLite/GRDB persistence and backup/restore, and study-session tracking with interruption recovery. These native components are not part of the portable package and are not yet accepted for public release.
+
+## Release and update policy
+
+The project uses incremental, reviewed source promotion rather than an automatic mirror of development history. Only useful accepted changes, necessary tests, dependency notices and sanitized documentation are candidates for transfer. Compare component source, retain public-compatible adaptations, check rights and privacy, run proportionate verification, and publish clear release notes and limitations. Keep experimental work separate from accepted releases. Do not copy personal data, operational records, secrets, or private commit history. A stable portable package should not be held back by unfinished native features.
+
+External contributions, once licensing and publication are complete, should follow the contribution guide and be evaluated on their merits before integration.
 
 ## Limitations
 

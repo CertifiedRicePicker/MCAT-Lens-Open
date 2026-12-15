@@ -25,7 +25,7 @@ These are deterministic Swift functions, not an AI service. No API keys, externa
 
 ## Try the package
 
-Use an installed Swift 6 toolchain with Swift Testing support. The manifest declares macOS 14 as the minimum Apple platform; the core has historically been exercised on Linux with Swift 6.2.1. The exported root and nested packages were verified on x86_64 Linux with Swift 6.2.1: 19/19 tests each, demo and an external local-package consumer passed. Fresh macOS verification and compatibility with other toolchain versions remain open.
+Use an installed Swift 6 toolchain with Swift Testing support. The manifest declares macOS 14 as the minimum Apple platform; the core has historically been exercised on Linux with Swift 6.2.1. The exported root and nested packages were verified on x86_64 Linux with Swift 6.2.1: 19/19 tests each, demo and an external local-package consumer passed. On December 15, the CORE-01/02 repairs passed 23/23 tests through both package manifests on Swift 6.2.1 Linux, and the root demo ran successfully. The matching nested source also passed 23/23 on Swift 6.4.3 Linux in the public laboratory. Remote package consumption and fresh macOS verification remain open.
 
 From the repository root:
 

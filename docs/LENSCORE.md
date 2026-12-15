@@ -6,7 +6,7 @@ Day indices must be unique nonnegative integers. Capacity and reservations are n
 
 Task IDs must be unique and nonempty. Supply positive outstanding minutes, inclusive earliest/deadline indices, priority and splittability. Earlier deadlines first; higher numeric priority breaks deadline ties; atomic tasks precede splittable tasks at equal deadline and priority; IDs break remaining ties. Placement proceeds by ascending day index. Atomic tasks must fit in one day. Outstanding unplaced minutes are reported explicitly.
 
-When calling `validateStudyPlan` or `previewStudyDayChange`, provide unique protected commitment IDs distinct from flexible task IDs, exactly accounting for daily reserved minutes. Accepted allocations and remainders must reconcile to each flexible task. For a split task, use a separate stable ID for its outstanding portion.
+When calling `validateStudyPlan` or `previewStudyDayChange`, provide unique protected commitment IDs distinct from flexible task IDs, exactly accounting for daily reserved minutes. Accepted allocations and remainders must reconcile to each flexible task. An empty day list is valid for `plan` and `validateStudyPlan`: no allocations or commitments can be present, and all outstanding task minutes must be reported as unplaced. `previewStudyDayChange` still requires an existing day to change. For a split task, use a separate stable ID for its outstanding portion.
 
 ## Preview example
 
@@ -34,7 +34,7 @@ The original remains unchanged. The caller owns review, approval, persistence an
 
 ## Descriptive analytics
 
-Combine eligible counts, not averaged percentages. Empty rates are unknown. Wilson intervals apply only when binomial assumptions are appropriate; correlated or mixed-condition study observations require caution. Percentage-point change and relative change are distinct. Duration estimates are simple exponential updates, not calibrated forecasts. Exam benchmarks use two to three recent eligible first-attempt exams under standard conditions; the range is observed, not predicted. Intervention rules are examples, not validated thresholds.
+Combine eligible counts, not averaged percentages. Empty rates are unknown. Wilson intervals apply only when binomial assumptions are appropriate; correlated or mixed-condition study observations require caution. Percentage-point change and relative change are distinct. `relativeChange` returns `nil` for nonfinite inputs, a nonpositive baseline, a negative current value or a nonfinite calculated result. Duration estimates are simple exponential updates, not calibrated forecasts. Exam benchmarks use two to three recent eligible first-attempt exams under standard conditions; the range is observed, not predicted. Intervention rules are examples, not validated thresholds.
 
 There is no persistence, network access, UI or background process in this package. The caller owns provenance, external input validation and application state.
 

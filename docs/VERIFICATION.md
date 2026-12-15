@@ -48,12 +48,12 @@ Documentation-only follow-up does not change the portable build inputs. No fresh
 
 ## Current known issues and release readiness — December 14, 2026
 
-This is the concise current index; the preceding sections retain evidence and limitations. Distinguish a reproduced defect, source-observed discrepancy, missing verification and an intentional design limitation. No item is closed merely because a proposed fix exists.
+Index refreshed December 15, 2026. This is the concise current index; the preceding sections retain evidence and limitations. Distinguish a reproduced defect, source-observed discrepancy, missing verification and an intentional design limitation. No item is closed merely because a proposed fix exists.
 
 | ID / scope | Status and evidence | Impact / next acceptance check |
 | --- | --- | --- |
-| [CORE-01 — relative percentage change](https://github.com/CertifiedRicePicker/MCAT-Lens-Open/issues/1) | Open; isolated Swift expression reproduced nonfinite output | Extreme finite inputs can produce infinity. Verify an upstream repair with regression tests for finite and nonfinite results, ordinary inputs and existing rejection cases. |
-| [CORE-02 — empty schedule](https://github.com/CertifiedRicePicker/MCAT-Lens-Open/issues/2) | Open; source-observed contract difference | Allocator accepts zero days; validator rejects them. Decide intended contract and test the combined API. |
+| [CORE-01 — relative percentage change](https://github.com/CertifiedRicePicker/MCAT-Lens-Open/issues/1) | Repair verified in selected source | Nonfinite computed results return `nil`; ordinary and overflow regression cases passed. See December 15 verification below. |
+| [CORE-02 — empty schedule](https://github.com/CertifiedRicePicker/MCAT-Lens-Open/issues/2) | Repair verified in selected source | Allocator and validator agree on empty schedules; task conservation and invalid-snapshot regression cases passed. Preview still needs an existing day. |
 | CORE-03 — greedy scheduler | Intentional limitation; documented, not an open defect | Unplaced work does not establish infeasibility; no large-scale performance superiority demonstrated. Optimize only for measured workloads. |
 | [CORE-04 — portability and distribution](https://github.com/CertifiedRicePicker/MCAT-Lens-Open/issues/4) | Verification incomplete | Historical Linux/local consumer passed; a revision-pinned consumer manifest parsed on Swift 6.2.1 Linux. Remote Git access failed at DNS before fetching in the follow-up environment; actual remote package consumption and fresh macOS verification remain unverified. |
 | [CORE-05 — conflicting benchmark duplicates](https://github.com/CertifiedRicePicker/MCAT-Lens-Open/issues/3) | Low-priority source observation | Same-ID/same-day conflicting records are not explicitly reconciled; supply unique reconciled records until the contract and tests address ambiguity. |
@@ -86,3 +86,20 @@ The intended first release is portable LensCore only; the separately labeled nat
 Separate AI reviewer OSS-FINAL-REV-01 reported GO for source visibility at main `db41e1c5229fad240608e2f4703ee94a348d7ce5` and native staging `c03891bb553ca40d45978adbeea9043875d8673f`: 16 reachable commits, 82 distinct historical tracked blobs screened, no confirmed publication blockers, seven portable build inputs identical to the earlier test snapshot, MIT/GRDB notices checked. The review was not a comprehensive semantic, forensic or legal audit. It reported an isolated Swift expression execution, not a full package or Mac rerun. The maintainer authorized and changed visibility; subsequent repository metadata confirmed public visibility with both reviewed branch heads unchanged. Native remains an unaccepted source reference. No version tag or packaged release is implied.
 
 Follow-up execution in an isolated x86_64 Linux container: Swift 6.2.1 `swift package dump-package` successfully parsed the revision-pinned consumer manifest in the API guide; `git ls-remote` failed with `Could not resolve host: github.com` before any remote fetch. Actual remote package consumption remains open (#4). A direct Swift expression with the exact current `relativeChange` function body printed `Optional(inf)` / `Optional(false)` for the extreme result, `Optional(19.999999999999996)` for 100 to 120, and `nil` for a zero baseline. This is an observed isolated probe, not another full test-suite run. No new Mac execution or performance benchmark. Earlier historical claims of repeated probe execution without retained command output are not counted as additional corroboration. Four focused public issues now link from the current index; no code repair is claimed.
+
+## Portable repair verification — December 15, 2026
+
+Selective promotion of the AI-assisted CORE-01 and CORE-02 repairs from the public [laboratory PR #1](https://github.com/CertifiedRicePicker/MCAT-Lens-Lab/pull/1) and [PR #3](https://github.com/CertifiedRicePicker/MCAT-Lens-Lab/pull/3). Laboratory source: `d4478ddd63c0ace34bb1b3dd254bd3d94a81e7a0`, tree `71ab19b75bf7b9563fb22f8dabcb7eec62a9a4bb`; public pre-promotion base `57eb1ac2fcd5b1d5f64c2337235670493ebb6d69`. Only the four relevant library/test files and public documentation are transferred. Neither package manifest, demo, license nor native branch changes.
+
+Independent AI coordinator inspected the source and diffs and reconstructed seven package inputs (both manifests, two sources, demo, two tests) in isolated Linux scratch storage. Each Git blob hash matched the selected source before testing. This is not a full checkout, professional audit or Mac-native build.
+
+| Command | Observed result |
+| --- | --- |
+| `swift --version` | Swift 6.2.1, x86_64-unknown-linux-gnu |
+| `swift test --package-path <root> --disable-xctest -j 2` | 23/23 passed |
+| `swift test --package-path <root>/prototype --disable-xctest -j 2` | 23/23 passed |
+| `swift run --package-path <root> -j 2 LensDemo` | Exit 0; synthetic output printed |
+
+The matching nested source independently passed 23/23 on Swift 6.4.3, Ubuntu 24.04 in [laboratory CI run 49485504258](https://github.com/CertifiedRicePicker/MCAT-Lens-Lab/actions/runs/49485504258); the earlier CORE-01-only [run 49484526940](https://github.com/CertifiedRicePicker/MCAT-Lens-Lab/actions/runs/49484526940) passed 21/21. Earlier CORE-01 scratch test artifacts were recovered during this follow-up, including logs showing both overflow expectations failing before the repair and 21/21 passing afterward; the fresh combined suite above does not depend on those historical logs.
+
+Remote SwiftPM resolution remains blocked in the coordinator environment (GitHub DNS lookup failed again). CORE-04, CORE-05, native-preview blockers and educational/performance limitations remain open. No new dependencies, runtime AI, private data, release tag or production-readiness claim.

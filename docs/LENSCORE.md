@@ -40,7 +40,7 @@ There is no persistence, network access, UI or background process in this packag
 
 ## Using LensCore from another Swift package
 
-Use a separate consumer with Swift tools 6.0 or later and pin the source revision rather than tracking a moving branch. This is an experimental source-alpha example, not a verified remote installation or a versioned release. Create a consumer directory with the following `Package.swift`:
+Use a separate consumer with Swift tools 6.0 or later and pin the source revision rather than tracking a moving branch. This is an experimental source-alpha example verified with a remote SwiftPM consumer on Linux, not a versioned release or native compatibility guarantee. Create a consumer directory with the following `Package.swift`:
 
 ```swift
 // swift-tools-version: 6.0
@@ -50,7 +50,7 @@ let package = Package(
     platforms: [.macOS(.v14)],
     dependencies: [
         .package(url: "https://github.com/CertifiedRicePicker/MCAT-Lens-Open.git",
-                 revision: "db41e1c5229fad240608e2f4703ee94a348d7ce5")
+                 revision: "aa5e445e61c79b0ee8055a2c7a3ca9c344ec85bb")
     ],
     targets: [
         .executableTarget(name: "LensConsumer", dependencies: [
@@ -60,4 +60,4 @@ let package = Package(
 )
 ```
 
-Put the planning example from [README](../README.md#reuse-outside-the-mcat) in `Sources/LensConsumer/main.swift` and run `swift run LensConsumer` with an installed network-capable Swift toolchain. The manifest parsed with Swift 6.2.1 on Linux; remote Git access was unavailable in the verification environment, so actual URL resolution/build/run remains open ([issue #4](https://github.com/CertifiedRicePicker/MCAT-Lens-Open/issues/4)). For already checked-out source, the documented local path dependency is an alternative. Preserve the MIT notice where required and evaluate the [known limitations](VERIFICATION.md#current-known-issues-and-release-readiness--december-14-2026).
+Put the planning example from [README](../README.md#reuse-outside-the-mcat) in `Sources/LensConsumer/main.swift` and run `swift run LensConsumer` with an installed network-capable Swift toolchain. The earlier isolated Linux environment could not resolve GitHub DNS. On December 15 a standard hosted Ubuntu 24.04 runner with Swift 6.4.3 successfully resolved this exact remote URL and revision in a separate package, imported `LensCore`, and asserted the documented 90 + 30 minute allocation and empty remainder ([verification run](https://github.com/CertifiedRicePicker/MCAT-Lens-Lab/actions/runs/49491116447)). Version-tag consumption and fresh macOS verification are still pending. For already checked-out source, the documented local path dependency is an alternative. Preserve the MIT notice where required and evaluate the [known limitations](VERIFICATION.md#current-known-issues-and-release-readiness--december-14-2026).

@@ -27,7 +27,9 @@ public func percentagePointChange(previous: Counts, current: Counts) -> Double? 
     guard let a = previous.rate, let b = current.rate else { return nil }; return 100*(b-a)
 }
 public func relativeChange(previous: Double, current: Double) -> Double? {
-    guard previous.isFinite, current.isFinite, previous > 0, current >= 0 else { return nil }; return 100*(current/previous-1)
+    guard previous.isFinite, current.isFinite, previous > 0, current >= 0 else { return nil }
+    let change = 100*(current/previous-1)
+    return change.isFinite ? change : nil
 }
 public func nextDurationEstimate(previous: Double, observed: Double, alpha: Double = 0.25) -> Double? {
     guard previous.isFinite, observed.isFinite, alpha.isFinite, previous > 0, observed > 0, (0...1).contains(alpha) else { return nil }; return previous*(1-alpha)+observed*alpha
@@ -80,6 +82,7 @@ public struct Plan: Codable, Equatable, Sendable { public let allocations: [Allo
 public enum PlanError: Error { case invalidInput }
 // Deadline-aware greedy BASELINE, not a complete constraint solver. Reserve protected work first.
 // Input tasks are outstanding work only; pin completed/current commitments outside the solver.
+// An empty day list is valid: nothing can be placed, so every task is reported as unplaced.
 public func plan(days: [Day], tasks: [Task]) throws -> Plan {
     guard Set(days.map(\.index)).count == days.count, Set(tasks.map(\.id)).count == tasks.count,
           days.allSatisfy({$0.index >= 0 && $0.capacity >= 0 && $0.reserved >= 0}),

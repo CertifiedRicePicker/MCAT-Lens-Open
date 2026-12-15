@@ -7,6 +7,8 @@ Source visibility opened on December 14, 2026, following a bounded independent A
 - Dependency-free Swift planning, validation, preview and descriptive analytics library with a CLI example and regression tests.
 - Historical verification: Swift 6.2.1 on x86_64 Linux; root and nested test suites and a local consumer passed on the recorded source snapshot. See [verification](docs/VERIFICATION.md) for precise scope.
 - Explicit AI-generated provenance, MIT license selection, contribution and security policies, known-issues index and developer instructions.
-- Known limitations include extreme relative-change arithmetic, empty-schedule contract mismatch, greedy scheduling, and unverified native/remote compatibility. Public issue links and revision-pinned SwiftPM example added; manifest parsing passed, remote resolution remains unverified. No new code fixes or full test run are implied by documentation changes.
+- CORE-01: return `nil` rather than a nonfinite relative-change result, preserving existing input checks and arithmetic order. CORE-02: allow empty schedules in validation while preserving task conservation, protected commitments and the preview's existing-day requirement. Four new test methods cover both repairs.
+- December 15 verification: exact seven package inputs matched the selected source; root and nested suites passed 23/23 each on Swift 6.2.1 Linux and the CLI demo ran. Matching nested source passed 23/23 on Swift 6.4.3 Linux in the laboratory. See [verification](docs/VERIFICATION.md).
+- Greedy scheduling remains a documented limitation. Remote dependency resolution and fresh macOS verification remain open. No versioned release or native acceptance is implied.
 
 Future releases should identify the exact revision, compatibility, meaningful changes, known limitations and verification. A 0.x release does not promise stable API or production readiness.

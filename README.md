@@ -25,7 +25,7 @@ These are deterministic Swift functions, not an AI service. No API keys, externa
 
 ## Try the package
 
-Use an installed Swift 6 toolchain with Swift Testing support. The manifest declares macOS 14 as the minimum Apple platform; the core has historically been exercised on Linux with Swift 6.2.1. The exported root and nested packages were verified on x86_64 Linux with Swift 6.2.1: 19/19 tests each, demo and an external local-package consumer passed. On December 15, the CORE-01/02 repairs passed 23/23 tests through both package manifests on Swift 6.2.1 Linux, and the root demo ran successfully. The matching nested source also passed 23/23 on Swift 6.4.3 Linux in the public laboratory. Remote package consumption and fresh macOS verification remain open.
+Use an installed Swift 6 toolchain with Swift Testing support. The manifest declares macOS 14 as the minimum Apple platform; the core has historically been exercised on Linux with Swift 6.2.1. The exported root and nested packages were verified on x86_64 Linux with Swift 6.2.1: 19/19 tests each, demo and an external local-package consumer passed. On December 15, the CORE-01/02 repairs passed 23/23 tests through both package manifests on Swift 6.2.1 Linux, and the root demo ran successfully. The matching nested source also passed 23/23 on Swift 6.4.3 Linux in the public laboratory. The CORE-05 benchmark reconciliation and corrected synthetic fixtures then passed 27/27 root tests on Swift 6.2.1 Linux and 27/27 root and matching laboratory nested tests on Swift 6.4.3 Ubuntu 24.04. The root demo and a separate revision-pinned remote SwiftPM consumer also ran successfully on the hosted runner. Fresh macOS and version-tag consumption verification remain open.
 
 From the repository root:
 
@@ -35,7 +35,7 @@ swift test --disable-xctest -j 4
 swift run LensDemo
 ```
 
-Use `swift test -j 4` if the installed toolchain supports Swift Testing without the explicit XCTest switch. See [verification](docs/VERIFICATION.md). To integrate the library without copying source, see the [revision-pinned SwiftPM consumer example](docs/LENSCORE.md#using-lenscore-from-another-swift-package). Remote dependency resolution remains unverified.
+Use `swift test -j 4` if the installed toolchain supports Swift Testing without the explicit XCTest switch. See [verification](docs/VERIFICATION.md). To integrate the library without copying source, see the [revision-pinned SwiftPM consumer example](docs/LENSCORE.md#using-lenscore-from-another-swift-package). Revision-pinned remote consumption was verified on Linux; no version tag exists yet.
 
 ## Reuse outside the MCAT
 
@@ -78,7 +78,7 @@ The priority is useful, reliable software rather than feature count or rapid AI-
 
 1. Improve the primary study application based on meaningful learning and usability feedback.
 2. Maintain the reviewed portable source, address meaningful [open issues](https://github.com/CertifiedRicePicker/MCAT-Lens-Open/issues) and preserve MIT/provenance disclosures.
-3. Verify remote package consumption and publish a small versioned portable developer alpha without waiting for the native application.
+3. Review readiness for a small versioned portable developer alpha after the successful revision-pinned remote package check, without waiting for the native application.
 4. Prepare the isolated native source preview: resolve workspace, diagnostics and packaging blockers; verify on macOS.
 5. Use actual feedback to guide reusable component extraction, bug fixes and measured performance improvements.
 

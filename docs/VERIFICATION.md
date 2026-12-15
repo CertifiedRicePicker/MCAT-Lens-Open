@@ -48,7 +48,7 @@ Documentation-only follow-up does not change the portable build inputs. No fresh
 
 ## Current known issues and release readiness — December 14, 2026
 
-This is the concise current index; the preceding sections retain evidence and limitations. Distinguish a reproduced defect, source-observed discrepancy, missing verification and an intentional design limitation. No item is closed merely because a proposed fix exists.
+Index refreshed December 15, 2026. This is the concise current index; the preceding sections retain evidence and limitations. Distinguish a reproduced defect, source-observed discrepancy, missing verification and an intentional design limitation. No item is closed merely because a proposed fix exists.
 
 | ID / scope | Status and evidence | Impact / next acceptance check |
 | --- | --- | --- |

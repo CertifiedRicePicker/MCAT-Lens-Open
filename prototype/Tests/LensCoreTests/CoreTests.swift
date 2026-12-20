@@ -17,6 +17,10 @@ struct CoreTests {
     #expect(Counts(0, 0)!.wilson95 == nil)
     #expect(abs(Counts(0, 10)!.wilson95!.lowerBound - 0) <= 1e-9)
     #expect(abs(Counts(10, 10)!.wilson95!.upperBound - 1) <= 1e-9)
+    #expect(Counts(0, 10)!.wilson95!.lowerBound == 0)
+    #expect(Counts(10, 10)!.wilson95!.upperBound == 1)
+    #expect(Counts(0, 20)!.wilson95!.lowerBound == 0)
+    #expect(Counts(20, 20)!.wilson95!.upperBound == 1)
   }
   @Test func testDelta() {
     #expect(

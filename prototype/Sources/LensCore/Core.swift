@@ -20,7 +20,9 @@ public struct Counts: Equatable, Sendable {
         let n = Double(total), z = 1.95996398454, zz = z*z
         let d = 1+zz/n, mid = (p+zz/(2*n))/d
         let half = z * sqrt(p*(1-p)/n+zz/(4*n*n))/d
-        return max(0,min(1,mid-half))...max(0,min(1,mid+half))
+        let lower = correct == 0 ? 0 : max(0,min(1,mid-half))
+        let upper = correct == total ? 1 : max(0,min(1,mid+half))
+        return lower...upper
     }
 }
 public func percentagePointChange(previous: Counts, current: Counts) -> Double? {
@@ -94,6 +96,12 @@ public enum PlanError: Error { case invalidInput }
 // Deadline-aware greedy BASELINE, not a complete constraint solver. Reserve protected work first.
 // Input tasks are outstanding work only; pin completed/current commitments outside the solver.
 // An empty day list is valid: nothing can be placed, so every task is reported as unplaced.
+func dayConflictWarnings(_ day: Day) -> [String] {
+    var warnings = [String]()
+    if day.rest && day.reserved > 0 { warnings.append("Day \(day.index): protected rest conflicts with reserved work; review manually.") }
+    if day.reserved > day.capacity { warnings.append("Day \(day.index): reserved work exceeds capacity by \(day.reserved-day.capacity) minutes.") }
+    return warnings
+}
 public func plan(days: [Day], tasks: [Task]) throws -> Plan {
     guard Set(days.map(\.index)).count == days.count, Set(tasks.map(\.id)).count == tasks.count,
           days.allSatisfy({$0.index >= 0 && $0.capacity >= 0 && $0.reserved >= 0}),
@@ -101,8 +109,7 @@ public func plan(days: [Day], tasks: [Task]) throws -> Plan {
     let sortedDays = days.sorted {$0.index < $1.index}
     var capacity = [Int:Int](), warnings = [String](), allocations = [Allocation](), unplaced = [Remainder]()
     for d in sortedDays {
-        if d.rest && d.reserved > 0 { warnings.append("Day \(d.index): protected rest conflicts with reserved work; review manually.") }
-        if d.reserved > d.capacity { warnings.append("Day \(d.index): reserved work exceeds capacity by \(d.reserved-d.capacity) minutes.") }
+        warnings.append(contentsOf: dayConflictWarnings(d))
         capacity[d.index] = d.rest ? 0 : max(0,d.capacity-d.reserved)
     }
     let ordered = tasks.sorted { a,b in

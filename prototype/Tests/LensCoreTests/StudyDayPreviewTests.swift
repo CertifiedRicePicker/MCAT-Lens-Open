@@ -54,6 +54,73 @@ struct StudyDayPreviewTests {
         #expect(preview.proposed.unplaced == [Remainder(task: "flex", minutes: 20)])
     }
 
+    @Test func proposedWarningsIncludeEarlierDayConflicts() throws {
+        let days = [Day(index: 1, capacity: 40, reserved: 60), Day(index: 3, capacity: 100)]
+        let tasks = [Task(id: "flex", minutes: 20, earliest: 3, deadline: 3, priority: 1)]
+        let commitments = [StudyCommitment(id: "review", day: 1, minutes: 60, kind: .review)]
+        let accepted = try plan(days: days, tasks: tasks)
+        #expect(accepted.warnings == ["Day 1: reserved work exceeds capacity by 20 minutes."])
+
+        let preview = try previewStudyDayChange(
+            days: days, tasks: tasks, accepted: accepted, commitments: commitments,
+            change: StudyDayChange(day: 3, capacity: 10))
+
+        #expect(preview.conflicts == [.protectedWorkOverCapacity(day: 1, excessMinutes: 20)])
+        #expect(preview.proposed.unplaced == [Remainder(task: "flex", minutes: 10)])
+        #expect(preview.proposed.warnings == [
+            "Day 1: reserved work exceeds capacity by 20 minutes.",
+            "Greedy baseline left work unplaced. Review constraints, reorder tasks or use a solver; this does not prove infeasibility."
+        ])
+    }
+
+    @Test func proposedWarningsIncludeEarlierDayRestConflict() throws {
+        let days = [Day(index: 1, capacity: 60, reserved: 30, rest: true), Day(index: 3, capacity: 50)]
+        let tasks = [Task(id: "flex", minutes: 30, earliest: 3, deadline: 3, priority: 1)]
+        let commitments = [StudyCommitment(id: "review", day: 1, minutes: 30, kind: .review)]
+        let accepted = try plan(days: days, tasks: tasks)
+        #expect(accepted.warnings == ["Day 1: protected rest conflicts with reserved work; review manually."])
+
+        let preview = try previewStudyDayChange(
+            days: days, tasks: tasks, accepted: accepted, commitments: commitments,
+            change: StudyDayChange(day: 3, capacity: 40))
+
+        #expect(preview.conflicts == [.protectedWorkOnRestDay(day: 1, minutes: 30)])
+        #expect(preview.proposed.warnings == [
+            "Day 1: protected rest conflicts with reserved work; review manually."
+        ])
+    }
+
+    @Test func proposedWarningsKeepEarlierDaysInOrderWithoutDuplicates() throws {
+        let days = [
+            Day(index: 1, capacity: 40, reserved: 60, rest: true),
+            Day(index: 2, capacity: 30, reserved: 40),
+            Day(index: 5, capacity: 10)
+        ]
+        let tasks = [Task(id: "flex", minutes: 20, earliest: 5, deadline: 5, priority: 1)]
+        let commitments = [
+            StudyCommitment(id: "review", day: 1, minutes: 60, kind: .review),
+            StudyCommitment(id: "cars", day: 2, minutes: 40, kind: .cars)
+        ]
+        let accepted = try plan(days: days, tasks: tasks)
+        let preview = try previewStudyDayChange(
+            days: days.reversed(), tasks: tasks, accepted: accepted, commitments: commitments,
+            change: StudyDayChange(day: 5, capacity: 10))
+
+        #expect(preview.conflicts == [
+            .protectedWorkOnRestDay(day: 1, minutes: 60),
+            .protectedWorkOverCapacity(day: 1, excessMinutes: 20),
+            .protectedWorkOverCapacity(day: 2, excessMinutes: 10)
+        ])
+        #expect(preview.proposed.allocations == [Allocation(task: "flex", day: 5, minutes: 10)])
+        #expect(preview.proposed.unplaced == [Remainder(task: "flex", minutes: 10)])
+        #expect(preview.proposed.warnings == [
+            "Day 1: protected rest conflicts with reserved work; review manually.",
+            "Day 1: reserved work exceeds capacity by 20 minutes.",
+            "Day 2: reserved work exceeds capacity by 10 minutes.",
+            "Greedy baseline left work unplaced. Review constraints, reorder tasks or use a solver; this does not prove infeasibility."
+        ])
+    }
+
     @Test func capacityEditsPreserveExistingFullRest() throws {
         let days = [Day(index: 4, capacity: 100, rest: true)]
         let tasks = [Task(id: "flex", minutes: 20, earliest: 4, deadline: 4, priority: 1)]

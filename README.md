@@ -4,7 +4,7 @@ MCAT Lens is a student-directed, predominantly AI-generated project for offline-
 
 This initial source-preview candidate contains **LensCore**, a dependency-free Swift package for constraint-based task scheduling, plan validation and descriptive study analytics, plus a command-line demo and regression tests. The native macOS application is not included on main. The separately named `staging/native-preview` branch is an unfinished source reference only, not a second release, an installable application or a validated workspace. Do not run it with real data. Its [native preparation notes](https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/staging/native-preview/docs/NATIVE_PREVIEW.md) document the release blockers.
 
-**Status: public experimental developer-alpha source (no versioned release yet).** The portable source is intended for experimentation and selective reuse, not production deployment or real-data native use. The application itself is not publicly released. Expect bugs, incomplete verification and possible breaking API changes. MIT has been selected for material the contributors have rights to license; see [LICENSE](LICENSE) and the provenance limits below. A separate AI publication review approved source visibility; it did not approve native execution, real-data use or production readiness.
+**Status: public experimental developer-alpha source ([LensCore 0.1.0-alpha.1](https://github.com/CertifiedRicePicker/MCAT-Lens-Open/releases/tag/0.1.0-alpha.1), a prerelease published December 23, 2026).** The portable source is intended for experimentation and selective reuse, not production deployment or real-data native use. The application itself is not publicly released. Expect bugs, incomplete verification and possible breaking API changes. MIT has been selected for material the contributors have rights to license; see [LICENSE](LICENSE) and the provenance limits below. A separate AI publication review approved source visibility; it did not approve native execution, real-data use or production readiness.
 
 ## How this project was made
 
@@ -36,7 +36,7 @@ swift test --disable-xctest -j 4
 swift run LensDemo
 ```
 
-Use `swift test -j 4` if the installed toolchain supports Swift Testing without the explicit XCTest switch. See [verification](docs/VERIFICATION.md). To integrate the library without copying source, see the [revision-pinned SwiftPM consumer example](docs/LENSCORE.md#using-lenscore-from-another-swift-package). Revision-pinned remote consumption was verified on Linux; no version tag exists yet.
+Use `swift test -j 4` if the installed toolchain supports Swift Testing without the explicit XCTest switch. See [verification](docs/VERIFICATION.md). To integrate the library without copying source, see the [revision-pinned SwiftPM consumer example](docs/LENSCORE.md#using-lenscore-from-another-swift-package). Revision-pinned remote consumption was verified on Linux; the [0.1.0-alpha.1 prerelease](https://github.com/CertifiedRicePicker/MCAT-Lens-Open/releases/tag/0.1.0-alpha.1) now exists, but version-tag consumption remains unverified. The package-list submission was [merged into Swift Package Index](https://github.com/SwiftPackageIndex/PackageList/pull/16939); listing and compatibility results are not yet independently verified.
 
 ## Reuse outside the MCAT
 
@@ -82,7 +82,7 @@ The priority is useful, reliable software rather than feature count or rapid AI-
 
 1. Improve the primary study application based on meaningful learning and usability feedback.
 2. Maintain the reviewed portable source, address meaningful [open issues](https://github.com/CertifiedRicePicker/MCAT-Lens-Open/issues) and preserve MIT/provenance disclosures.
-3. Review readiness for a small versioned portable developer alpha after the successful revision-pinned remote package check, without waiting for the native application.
+3. Preserve the versioned portable developer alpha and verify version-tag consumption before stronger compatibility claims, without waiting for the native application.
 4. Prepare the isolated native source preview: resolve workspace, diagnostics and packaging blockers; verify on macOS.
 5. Use actual feedback to guide reusable component extraction, bug fixes and measured performance improvements.
 

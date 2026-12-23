@@ -122,10 +122,28 @@
               <td><a href="analytics.html#counts">Analytics</a></td>
             </tr>
             <tr>
-              <td>Bounded duration updates, duplicate-safe exam benchmarks, example intervention rules</td>
-              <td><code>nextDurationEstimate</code>, <code>Exam</code>, <code>Benchmark</code>, <code>benchmark</code>, <code>Intervention</code>, <code>intervention</code></td>
+              <td>Bounded duration updates, duplicate-safe exam benchmarks, explained intervention rules</td>
+              <td><code>nextDurationEstimate</code>, <code>Exam</code>, <code>Benchmark</code>, <code>benchmark</code>, <code>Intervention</code>, <code>ComponentEvidence</code>, <code>InterventionAssessment</code>, <code>intervention</code>, <code>interventionAssessment</code></td>
               <td><code>prototype/Sources/LensCore/Core.swift</code><br><code>prototype/Tests/LensCoreTests/CoreTests.swift</code></td>
               <td><a href="analytics.html#benchmarks">Analytics</a></td>
+            </tr>
+            <tr>
+              <td>Scoped practice trends across equal, nonoverlapping periods (no pooled accuracy)</td>
+              <td><code>PracticeScope</code>, <code>PracticeRecord</code>, <code>PracticePeriod</code>, <code>PracticeScopeTrend</code>, <code>PracticeTrendError</code>, <code>practiceTrend</code></td>
+              <td><code>prototype/Sources/LensCore/PracticeTrend.swift</code><br><code>prototype/Tests/LensCoreTests/PracticeTrendTests.swift</code></td>
+              <td><a href="analytics.html#trends">Practice trends</a></td>
+            </tr>
+            <tr>
+              <td>Categorical study-priority ordering from intervention evidence and unplaced work</td>
+              <td><code>StudyArea</code>, <code>StudyPriorityKind</code>, <code>StudyPriority</code>, <code>StudyPriorityError</code>, <code>studyPriorities</code></td>
+              <td><code>prototype/Sources/LensCore/StudyPriorities.swift</code><br><code>prototype/Tests/LensCoreTests/StudyPrioritiesTests.swift</code></td>
+              <td><a href="analytics.html#priorities">Study priorities</a></td>
+            </tr>
+            <tr>
+              <td>Seeded planner &amp; preview property suite (850 deterministic scenarios)</td>
+              <td><code>PlannerReliabilityPropertyTests</code></td>
+              <td><code>prototype/Tests/LensCoreTests/PlannerReliabilityPropertyTests.swift</code></td>
+              <td><a href="verification.html">Verification</a></td>
             </tr>
           </tbody>
         </table>
@@ -155,11 +173,11 @@
       <div class="code-wrap">
 <pre><code>Repository: https://github.com/CertifiedRicePicker/MCAT-Lens-Open
 Branch:     main (portable LensCore library)
-Snapshot:   ba7c8acc589f02854673b117c7db692db755f1ea
+Base:       7422a9444d3d1216b627108d04dbf074ae537e53 (plus portable analytics &amp; reliability batch)
 Verified remote SwiftPM pin: aa5e445e61c79b0ee8055a2c7a3ca9c344ec85bb
 Swift tools: 6.0+ (zero external dependencies)
 License:    MIT (material contributors have rights to license)
-Test cmd:   swift test --disable-xctest -j 4
+Test cmd:   swift test --disable-xctest -j 4 (70 declarations / 850 seeded scenarios)
 Demo cmd:   swift run LensDemo
 Key docs:   AGENTS.md, README.md, docs/LENSCORE.md, docs/VERIFICATION.md</code></pre>
       </div>

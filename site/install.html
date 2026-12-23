@@ -96,7 +96,7 @@
         <li><strong>Swift tools version:</strong> <code>6.0</code> or later with Swift Testing support.</li>
         <li><strong>Declared Apple platform:</strong> <code>.macOS(.v14)</code> in both package manifests.</li>
         <li><strong>Linux support:</strong> Historically exercised on Ubuntu / x86_64 Linux with Swift 6.2.1 and Swift 6.4.3 (and permanently wired via GitHub Actions on <code>ubuntu-24.04</code>).</li>
-        <li><strong>macOS status:</strong> Tested locally on arm64 macOS with Swift 6.4.4 using <code>MacOSX26.5.sdk</code> (default <code>MacOSX27.3.sdk</code> in that environment had a local Command Line Tools compiler/SDK mismatch; see <a href="verification.html">verification details</a>).</li>
+        <li><strong>macOS status:</strong> Tested locally on arm64 macOS with Swift 6.4.4 using the <strong>default <code>MacOSX.sdk</code> (<code>MacOSX27.3.sdk</code>)</strong> with writable scratch module caches (70/70 root &amp; nested, <code>LensDemo</code> exit 0). An earlier failure was reproduced as a clang module-cache permission error rather than a compiler/SDK incompatibility; see <a href="verification.html">verification details</a>.</li>
       </ul>
 
       <h2>Run locally from a checkout</h2>
@@ -137,7 +137,7 @@ let package = Package(
       </div>
 
       <div class="callout">
-        <p><strong>Revision note:</strong> Commit <code>aa5e445e61c79b0ee8055a2c7a3ca9c344ec85bb</code> is the exact revision verified by a hosted remote SwiftPM consumer on Ubuntu 24.04 / Swift 6.4.3 (<a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Lab/actions/runs/49491116447" rel="noopener noreferrer">run 49491116447</a>). Later commits on <code>main</code> up to <code>ba7c8acc589f02854673b117c7db692db755f1ea</code> add duration-estimator bounds, exact Wilson 0/1 endpoints, earlier-day preview conflict warnings, and permanent pull-request CI, which were tested locally and via repository CI rather than through a fresh remote consumer run.</p>
+        <p><strong>Revision note:</strong> Commit <code>aa5e445e61c79b0ee8055a2c7a3ca9c344ec85bb</code> is the exact revision verified by a hosted remote SwiftPM consumer on Ubuntu 24.04 / Swift 6.4.3 (<a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Lab/actions/runs/49491116447" rel="noopener noreferrer">run 49491116447</a>). Subsequent changes add duration-estimator bounds, exact Wilson 0/1 endpoints, earlier-day preview conflict warnings, permanent pull-request CI, scoped practice trends, intervention explanations, categorical study priorities, explicit <code>Allocation</code>/<code>Remainder</code>/<code>Plan</code> initializers, and the seeded property suite. Hosted Linux CI for this latest batch and a fresh post-<code>aa5e445</code> remote consumer run remain pending.</p>
       </div>
 
       <p>Put the <a href="./#quick-start">quick-start example</a> into <code>Sources/LensConsumer/main.swift</code> and run <code>swift run LensConsumer</code> with a network-capable Swift 6 toolchain.</p>
@@ -172,11 +172,19 @@ let package = Package(
             </tr>
             <tr>
               <td><code>prototype/Sources/LensCore/Core.swift</code></td>
-              <td>Scheduling (<code>plan</code>) and descriptive analytics APIs</td>
+              <td>Scheduling (<code>plan</code>), explicit plan-snapshot initializers, descriptive analytics, and explained intervention assessments</td>
             </tr>
             <tr>
               <td><code>prototype/Sources/LensCore/StudyDayPreview.swift</code></td>
               <td><code>validateStudyPlan</code>, <code>previewStudyDayChange</code>, and commitment/preview types</td>
+            </tr>
+            <tr>
+              <td><code>prototype/Sources/LensCore/PracticeTrend.swift</code></td>
+              <td>Scoped period-over-period practice trend comparison (no pooled accuracy)</td>
+            </tr>
+            <tr>
+              <td><code>prototype/Sources/LensCore/StudyPriorities.swift</code></td>
+              <td>Categorical study-priority ordering from intervention evidence and unplaced work</td>
             </tr>
             <tr>
               <td><code>prototype/Sources/LensDemo/main.swift</code></td>
@@ -184,7 +192,7 @@ let package = Package(
             </tr>
             <tr>
               <td><code>prototype/Tests/LensCoreTests/</code></td>
-              <td>Swift Testing suites (<code>CoreTests.swift</code>, <code>StudyDayPreviewTests.swift</code>)</td>
+              <td>Swift Testing suites: <code>CoreTests.swift</code>, <code>StudyDayPreviewTests.swift</code>, <code>PracticeTrendTests.swift</code>, <code>StudyPrioritiesTests.swift</code>, <code>PlannerReliabilityPropertyTests.swift</code> (70 declarations, 850 seeded scenarios)</td>
             </tr>
           </tbody>
         </table>

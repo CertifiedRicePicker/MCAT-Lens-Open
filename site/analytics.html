@@ -178,7 +178,7 @@
             <tr>
               <td><code>Benchmark</code></td>
               <td><code>median: Double</code>, <code>observedRange: ClosedRange&lt;Int&gt;</code>, <code>count: Int</code></td>
-              <td>Observed summary of 2–3 eligible exams—never a test-day prediction interval.</td>
+              <td>Observed summary of 2–3 eligible exams—never a test-day prediction interval. Keeps an <code>internal</code> initializer (constructible only via <code>benchmark</code>).</td>
             </tr>
             <tr>
               <td><code>benchmark(_:asOf:maxAge:)</code></td>
@@ -191,13 +191,58 @@
               <td>Cases: <code>gatherEvidence</code>, <code>investigateFoundation</code>, <code>applicationPractice</code>, <code>recallSupport</code>, <code>maintenance</code>, <code>investigateMixedEvidence</code>.</td>
             </tr>
             <tr>
-              <td><code>intervention(...)</code></td>
-              <td><code>(recall: Counts, practice: Counts, minimumRecall: Int = 30, minimumPractice: Int = 20, recallTarget: Double = 0.85, practiceTarget: Double = 0.70) -&gt; Intervention</code></td>
-              <td>Compares <code>wilson95</code> bounds against targets. Returns <code>.gatherEvidence</code> when inputs or minimum sample counts are unmet. <strong>Illustrative policy only—not validated MCAT cutoffs.</strong></td>
+              <td><code>ComponentEvidence</code> &amp; <code>InterventionAssessment</code></td>
+              <td><code>intervention</code>, <code>recall</code>, <code>practice</code>, <code>reasons: [String]</code></td>
+              <td>Per-component evidence classification (<code>insufficientSample</code>, <code>belowTarget</code>, <code>atOrAboveTarget</code>, <code>uncertain</code>, <code>notEvaluated</code>) with deterministic explanation text formatted to match displayed Wilson 95% intervals and targets. Output-only (<code>internal</code> init).</td>
+            </tr>
+            <tr>
+              <td><code>intervention(...)</code> &amp; <code>interventionAssessment(...)</code></td>
+              <td><code>(recall: Counts, practice: Counts, minimumRecall: Int = 30, minimumPractice: Int = 20, recallTarget: Double = 0.85, practiceTarget: Double = 0.70)</code></td>
+              <td><code>intervention</code> delegates to <code>interventionAssessment(...).intervention</code>, preserving classifications. Returns <code>.gatherEvidence</code> when inputs or minimum sample counts are unmet. <strong>Illustrative policy only—not validated MCAT cutoffs.</strong></td>
             </tr>
           </tbody>
         </table>
       </div>
+
+      <h2 id="trends">Scoped practice trends (<code>PracticeTrend.swift</code>)</h2>
+      <p><code>practiceTrend(records:previous:current:)</code> compares observed accuracy between two equal-length, nonoverlapping <code>PracticePeriod</code> windows per <code>PracticeScope</code> (<code>provider</code>, optional <code>topic</code>, <code>attempt</code>, <code>timing</code>). It intentionally never exposes pooled accuracy across scopes because mixing providers, topics, attempt kinds, or timing conditions can reverse the apparent direction. Source: <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/prototype/Sources/LensCore/PracticeTrend.swift" rel="noopener noreferrer"><code>prototype/Sources/LensCore/PracticeTrend.swift</code></a> (20 tests in <code>PracticeTrendTests.swift</code>).</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Symbol</th>
+              <th scope="col">Role</th>
+              <th scope="col">Key rules</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>PracticeScope</code></td>
+              <td><code>provider</code>, <code>topic: String?</code>, <code>attempt</code>, <code>timing</code></td>
+              <td><code>nil</code> topic and <code>.unknown</code> timing stay separate scopes; <code>.unknown</code> attempt yields <code>.notComparable</code>.</td>
+            </tr>
+            <tr>
+              <td><code>PracticeRecord</code> &amp; <code>PracticePeriod</code></td>
+              <td>Record with unique <code>id</code>, <code>day</code>, <code>scope</code>, <code>counts</code>; failable nonnegative period</td>
+              <td>Identical duplicate IDs count once; conflicting duplicates, invalid metadata, unequal/overlapping/reversed periods, and overflow throw <code>PracticeTrendError</code>.</td>
+            </tr>
+            <tr>
+              <td><code>PracticeScopeTrend</code></td>
+              <td><code>scope</code>, <code>previous</code>, <code>current</code>, <code>percentagePointChange</code>, <code>outcome</code>, <code>evidence</code></td>
+              <td>Output-only (<code>internal</code> init). <code>evidence</code> values (<code>separatedIntervals</code>, <code>overlappingIntervals</code>, <code>notEvaluated</code>) are descriptive only—not formal significance tests or causal claims.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="priorities">Categorical study priorities (<code>StudyPriorities.swift</code>)</h2>
+      <p><code>studyPriorities(areas:unplaced:)</code> orders actions categorically—never via a weighted score—using <code>StudyPriorityKind</code> (<code>unplacedWork</code>, <code>reviewWeakArea</code>, <code>gatherEvidence</code>, <code>reviewMixedEvidence</code>, <code>maintain</code>). Within <code>gatherEvidence</code> and <code>reviewMixedEvidence</code>, areas with one component entirely below its example target precede areas without one, then sort by <code>id</code>. Source: <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/prototype/Sources/LensCore/StudyPriorities.swift" rel="noopener noreferrer"><code>prototype/Sources/LensCore/StudyPriorities.swift</code></a> (12 tests in <code>StudyPrioritiesTests.swift</code>).</p>
+      <ul>
+        <li><strong>Heuristic only:</strong> Not a validated educational ranking or deadline-aware optimizer. Missing evidence is not weakness, and unplaced work does not prove infeasibility.</li>
+        <li><strong>Namespace separation:</strong> Area IDs and task IDs may share the same string; within one returned list, <code>(kind, id)</code> distinguishes entries.</li>
+        <li><strong>Input checks:</strong> Duplicate/empty area IDs, empty task IDs, non-positive unplaced minutes, and integer overflow throw <code>StudyPriorityError.invalidInput</code>.</li>
+        <li><strong>External construction:</strong> Pass externally constructed <code>[Remainder]</code> directly using <code>Remainder(task:minutes:)</code>. <code>StudyPriority</code> stays output-only (<code>internal</code> init).</li>
+      </ul>
 
       <h2>Verified example (from <code>LensDemo</code>)</h2>
       <div class="code-wrap">

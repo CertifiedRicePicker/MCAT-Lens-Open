@@ -8,6 +8,10 @@ Task IDs must be unique and nonempty. Supply positive outstanding minutes, inclu
 
 When calling `validateStudyPlan` or `previewStudyDayChange`, provide unique protected commitment IDs distinct from flexible task IDs, exactly accounting for daily reserved minutes. Accepted allocations and remainders must reconcile to each flexible task. An empty day list is valid for `plan` and `validateStudyPlan`: no allocations or commitments can be present, and all outstanding task minutes must be reported as unplaced. `previewStudyDayChange` still requires an existing day to change. For a split task, use a separate stable ID for its outstanding portion.
 
+### External construction of plan snapshots
+
+`Allocation`, `Remainder`, and `Plan` expose explicit non-failable public memberwise initializers so external SwiftPM consumers (without `@testable import`) can construct accepted snapshots for `validateStudyPlan` and `previewStudyDayChange` or unplaced remainders for `studyPriorities`. Validation happens inside those functions rather than inside the struct initializers. By contrast, output-only result structs (`Benchmark`, `InterventionAssessment`, `PracticeScopeTrend`, `StudyPriority`, and `StudyDayPreview`) intentionally keep `internal` initializers so callers receive them only through the library functions that enforce their invariants.
+
 ## Preview example
 
 ```swift
@@ -35,6 +39,49 @@ The original remains unchanged. The caller owns review, approval, persistence an
 ## Descriptive analytics
 
 Combine eligible counts, not averaged percentages. Empty rates are unknown. Wilson intervals apply only when binomial assumptions are appropriate; correlated or mixed-condition study observations require caution. Percentage-point change and relative change are distinct. `relativeChange` returns `nil` for nonfinite inputs, a nonpositive baseline, a negative current value or a nonfinite calculated result. Duration estimates are simple exponential updates, not calibrated forecasts. `nextDurationEstimate` rejects nonfinite or nonpositive durations and alpha outside the finite interval 0...1; its positive finite result is bounded by the input durations. Exam benchmarks use two to three recent eligible first-attempt exams under standard conditions; the range is observed, not predicted. For eligible records with the same exam ID and day, identical totals do not count as additional exams; if totals disagree, that day is excluded rather than choosing a favorable score. An older eligible, unambiguous day for that ID may still be selected. Fewer than two usable exam IDs returns `nil`. Callers remain responsible for reconciling underlying records. Intervention rules are examples, not validated thresholds.
+
+### Explained intervention assessments
+
+`interventionAssessment(recall:practice:minimumRecall:minimumPractice:recallTarget:practiceTarget:)` returns an `InterventionAssessment` containing the `Intervention` category, per-component `ComponentEvidence` (`.insufficientSample`, `.belowTarget`, `.atOrAboveTarget`, `.uncertain`, or `.notEvaluated` for invalid policy settings), and deterministic `reasons` strings formatted to match the displayed Wilson 95% intervals and targets. `intervention(...)` delegates directly to `interventionAssessment(...).intervention`, preserving existing classifications.
+
+### Scoped practice trend comparison
+
+`practiceTrend(records:previous:current:)` ([PracticeTrend.swift](prototype/Sources/LensCore/PracticeTrend.swift)) compares observed accuracy per `PracticeScope` (`provider`, optional `topic`, `attempt`, `timing`) across two equal-length, nonoverlapping `PracticePeriod` windows. It intentionally never pools accuracy across scopes because mixing providers, topics, attempt types or timing conditions can reverse the apparent direction. Unspecified topics (`nil`) and `.unknown` timing remain distinct scopes; `.unknown` attempt records return `.notComparable` and `.notEvaluated`. Identical duplicate record IDs count once, while conflicting duplicates, invalid metadata, unequal/overlapping/reversed periods and integer overflow throw `PracticeTrendError`. Wilson interval descriptors (`.separatedIntervals`, `.overlappingIntervals`, `.notEvaluated`) are descriptive only—overlap does not prove absence of change and separation is not a formal hypothesis test.
+
+```swift
+import LensCore
+
+let scope = PracticeScope(provider: "SourceA", topic: "topic-1",
+                          attempt: .first, timing: .timed)
+let prev = PracticePeriod(firstDay: 0, lastDay: 6)!
+let curr = PracticePeriod(firstDay: 7, lastDay: 13)!
+let trends = try practiceTrend(
+    records: [
+        PracticeRecord(id: "r1", day: 1, scope: scope, counts: Counts(10, 100)!),
+        PracticeRecord(id: "r2", day: 8, scope: scope, counts: Counts(90, 100)!)
+    ],
+    previous: prev,
+    current: curr
+)
+// trends[0].outcome == .increased, trends[0].evidence == .separatedIntervals
+```
+
+### Categorical study priorities
+
+`studyPriorities(areas:unplaced:)` ([StudyPriorities.swift](prototype/Sources/LensCore/StudyPriorities.swift)) orders actions categorically using `StudyPriorityKind` (`unplacedWork`, `reviewWeakArea`, `gatherEvidence`, `reviewMixedEvidence`, `maintain`)—never a weighted score. Within `gatherEvidence` and `reviewMixedEvidence`, areas with one component entirely below its example target precede areas without one, followed by lexicographical `id`. Area and task identifiers occupy separate namespaces and may share values; within one returned list, `(kind, id)` distinguishes entries. Duplicate/empty area IDs, empty task IDs, non-positive unplaced minutes and integer overflow throw `StudyPriorityError.invalidInput`. This is an illustrative heuristic, not a validated educational ranking or deadline-aware optimizer. Missing evidence is not treated as weakness, and unplaced work does not prove infeasibility. Callers must supply comparable, appropriately scoped counts per area.
+
+```swift
+import LensCore
+
+let priorities = try studyPriorities(
+    areas: [
+        StudyArea(id: "topic-a", recall: Counts(470, 500)!, practice: Counts(26, 50)!),
+        StudyArea(id: "topic-b", recall: Counts(0, 0)!, practice: Counts(0, 0)!)
+    ],
+    unplaced: [Remainder(task: "project-draft", minutes: 30)]
+)
+// Ordering: unplacedWork ("project-draft"), reviewWeakArea ("topic-a"), gatherEvidence ("topic-b")
+```
 
 There is no persistence, network access, UI or background process in this package. The caller owns provenance, external input validation and application state.
 

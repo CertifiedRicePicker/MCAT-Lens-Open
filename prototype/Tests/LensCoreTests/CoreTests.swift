@@ -88,6 +88,78 @@ struct CoreTests {
       intervention(recall: Counts(100, 200)!, practice: Counts(20, 100)!) == .investigateFoundation)
     #expect(intervention(recall: Counts(195, 200)!, practice: Counts(95, 100)!) == .maintenance)
   }
+
+  @Test func testInterventionAssessmentExplainsComponentEvidence() {
+    let uncertain = interventionAssessment(
+      recall: Counts(17, 20)!, practice: Counts(14, 20)!, minimumRecall: 10, minimumPractice: 10)
+    #expect(uncertain.intervention == .investigateMixedEvidence)
+    #expect(uncertain.recall == .uncertain && uncertain.practice == .uncertain)
+    #expect(uncertain.reasons.count == 3)
+
+    let thinRecall = interventionAssessment(recall: Counts(2, 2)!, practice: Counts(26, 50)!)
+    #expect(thinRecall.intervention == .gatherEvidence)
+    #expect(thinRecall.recall == .insufficientSample)
+    #expect(thinRecall.practice == .belowTarget)
+    #expect(thinRecall.reasons[0].contains("insufficient"))
+
+    // The minimum sample is inclusive: 29 attempts is too few, 30 is enough to classify.
+    #expect(interventionAssessment(recall: Counts(29, 29)!, practice: Counts(26, 50)!).recall == .insufficientSample)
+    #expect(interventionAssessment(recall: Counts(30, 30)!, practice: Counts(26, 50)!).recall != .insufficientSample)
+
+    let invalid = interventionAssessment(recall: Counts(1, 1)!, practice: Counts(1, 1)!, minimumRecall: 0)
+    #expect(invalid.intervention == .gatherEvidence)
+    #expect(invalid.recall == .notEvaluated && invalid.practice == .notEvaluated)
+    #expect(invalid.reasons.count == 1)
+
+    let invalidPolicies: [(Int, Int, Double, Double)] = [
+      (30, 0, 0.85, 0.70),
+      (-1, 20, 0.85, 0.70),
+      (30, -1, 0.85, 0.70),
+      (30, 20, -0.01, 0.70),
+      (30, 20, 1.01, 0.70),
+      (30, 20, .nan, 0.70),
+      (30, 20, 0.85, .infinity),
+      (30, 20, 0.85, -.infinity),
+    ]
+    for (minRecall, minPractice, recallTarget, practiceTarget) in invalidPolicies {
+      let result = interventionAssessment(
+        recall: Counts(30, 30)!, practice: Counts(20, 20)!,
+        minimumRecall: minRecall, minimumPractice: minPractice,
+        recallTarget: recallTarget, practiceTarget: practiceTarget)
+      #expect(result.intervention == .gatherEvidence)
+      #expect(result.recall == .notEvaluated && result.practice == .notEvaluated)
+      #expect(result.reasons.count == 1)
+    }
+
+    // Exact endpoint bounds prevent 100% observed accuracy from reading as below a 100% target.
+    let perfectAtUnitTarget = interventionAssessment(
+      recall: Counts(30, 30)!, practice: Counts(20, 20)!,
+      recallTarget: 0.85, practiceTarget: 1.0)
+    #expect(perfectAtUnitTarget.recall == .atOrAboveTarget)
+    #expect(perfectAtUnitTarget.practice == .uncertain)
+    #expect(perfectAtUnitTarget.intervention == .investigateMixedEvidence)
+  }
+
+  @Test func testCustomFractionalTargetExplanationMatchesDisplayedInterval() {
+    // 0.854 rounds to 85% at whole-percent precision, which contradicted the displayed 85.3% upper bound.
+    let assessment = interventionAssessment(
+      recall: Counts(470, 500)!, practice: Counts(34000, 40000)!,
+      recallTarget: 0.85, practiceTarget: 0.854)
+    #expect(assessment.practice == .belowTarget)
+    #expect(
+      assessment.reasons[0]
+        == "Recall: 470/500 (94.0%), 95% interval 91.6–95.8%, entirely at or above the 85.0% target.")
+    #expect(
+      assessment.reasons[1]
+        == "Practice: 34000/40000 (85.0%), 95% interval 84.6–85.3%, entirely below the 85.4% target.")
+
+    let second = interventionAssessment(
+      recall: Counts(23, 32)!, practice: Counts(26, 50)!, recallTarget: 0.845)
+    #expect(second.recall == .belowTarget)
+    #expect(
+      second.reasons[0]
+        == "Recall: 23/32 (71.9%), 95% interval 54.6–84.4%, entirely below the 84.5% target.")
+  }
   @Test func testBenchmarkExclusions() {
     let e = [
       Exam(

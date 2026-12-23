@@ -98,6 +98,7 @@
         <li><strong>Non-mutating preview:</strong> <code>previewStudyDayChange</code> returns a new <code>StudyDayPreview</code> containing both <code>original</code> and <code>proposed</code>. Dropping the return value rejects the change; the caller owns approval, persistence, and no-op suppression.</li>
         <li><strong>Earlier allocations &amp; warnings preserved:</strong> Allocations before <code>change.day</code> stay fixed, flexible work is replanned from <code>change.day</code> forward, and earlier-day conflict warnings (rest/reservation and over-capacity) are carried into <code>proposed.warnings</code> in deterministic day order (added in <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/pull/8" rel="noopener noreferrer">PR #8</a>).</li>
         <li><strong>Empty day list boundary (CORE-02):</strong> <code>validateStudyPlan</code> accepts <code>days: []</code> if there are no allocations, no commitments, and every task is reported as unplaced. <code>previewStudyDayChange</code> still requires an existing target day matching <code>change.day</code>.</li>
+        <li><strong>External snapshot construction:</strong> <code>Allocation</code>, <code>Remainder</code>, and <code>Plan</code> provide explicit non-failable public initializers so consumers without <code>@testable import</code> can construct accepted snapshots directly; validation runs inside <code>validateStudyPlan</code> and <code>previewStudyDayChange</code>. Output-only structs (<code>StudyDayPreview</code>, <code>Benchmark</code>, <code>InterventionAssessment</code>, <code>PracticeScopeTrend</code>, <code>StudyPriority</code>) retain <code>internal</code> initializers.</li>
         <li><strong>Split tasks:</strong> If part of a task is already completed or locked as a commitment, supply only the remaining flexible portion under a separate stable ID.</li>
       </ul>
 
@@ -180,6 +181,7 @@ print(preview.proposed.unplaced)    // research: 25 minutes</code></pre>
         <li><code>rejectsDuplicateAndUnreconciledCommitments</code> and <code>rejectsInvalidChangesAndInconsistentAcceptedWork</code></li>
         <li><code>emptyDaysAcceptAllocatorOutputAndRejectImpossibleSnapshots</code></li>
       </ul>
+      <p>Seeded property tests in <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/prototype/Tests/LensCoreTests/PlannerReliabilityPropertyTests.swift" rel="noopener noreferrer"><code>PlannerReliabilityPropertyTests.swift</code></a> additionally verify 250 deterministic preview scenarios covering earlier-allocation preservation, conflict and warning propagation, conservation, and input-order independence.</p>
 
       <div class="pager">
         <a href="scheduling.html">

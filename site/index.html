@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCAT Lens Open — LensCore Swift Library Documentation</title>
+  <meta name="description" content="LensCore is a dependency-free, deterministic Swift library for deadline-aware task scheduling, plan validation, non-mutating previews, and descriptive learning analytics.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://certifiedricepicker.github.io/MCAT-Lens-Open/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MCAT Lens Open — LensCore Swift Library">
+  <meta property="og:description" content="Dependency-free, deterministic Swift library for task scheduling, plan validation, and descriptive learning analytics. Developer-alpha source preview (MIT).">
+  <meta property="og:url" content="https://certifiedricepicker.github.io/MCAT-Lens-Open/">
+  <meta property="og:site_name" content="MCAT Lens Open">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>try{var t=localStorage.getItem('lens-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "LensCore (MCAT Lens Open)",
+    "description": "Dependency-free Swift library for deadline-aware task scheduling, study planning, plan validation and transparent descriptive learning analytics.",
+    "url": "https://certifiedricepicker.github.io/MCAT-Lens-Open/",
+    "codeRepository": "https://github.com/CertifiedRicePicker/MCAT-Lens-Open",
+    "programmingLanguage": "Swift",
+    "runtimePlatform": "Swift 6.0+ (Linux, macOS 14+)",
+    "license": "https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/LICENSE",
+    "isAccessibleForFree": true
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="live-status" class="sr-only" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+      <a class="brand" href="./">
+        <img class="brand-mark" src="assets/icon.svg" alt="" width="26" height="26">
+        <span>MCAT Lens Open</span>
+        <span class="brand-tag">Alpha Source</span>
+      </a>
+      <div class="header-spacer"></div>
+      <div class="header-actions">
+        <button type="button" id="search-open" class="icon-btn search-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="search-backdrop" aria-label="Search documentation">
+          <span class="search-btn-left">
+            <svg class="btn-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg>
+            <span class="search-label">Search docs…</span>
+          </span>
+          <span class="kbd" aria-hidden="true">/</span>
+        </button>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to dark theme" aria-pressed="false">
+          <span class="theme-label">Dark</span>
+        </button>
+        <a class="icon-btn github-btn" href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open" rel="noopener noreferrer" aria-label="MCAT-Lens-Open on GitHub">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.55v-2.16c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.07.79 2.16v3.2c0 .3.21.66.8.55A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          <span class="github-label">GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="Search documentation" data-open="false">
+    <div class="search-dialog">
+      <div class="search-bar">
+        <label for="search-input" class="sr-only">Search documentation</label>
+        <input id="search-input" class="search-input" type="search" placeholder="Search APIs, guides, limits…" autocomplete="off">
+        <button type="button" id="search-close" class="icon-btn" aria-label="Close search">Esc</button>
+      </div>
+      <ul id="search-results" class="search-results" role="list"></ul>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar" aria-label="Documentation navigation" data-open="false">
+      <nav aria-label="Sections">
+        <div class="nav-group">
+          <p class="nav-group-label">Getting Started</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="./" aria-current="page">Overview &amp; Status</a></li>
+            <li><a class="nav-link" href="install.html">Installation &amp; Integration</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <p class="nav-group-label">API Reference</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="scheduling.html">Task Scheduling</a></li>
+            <li><a class="nav-link" href="validation.html">Plan Validation &amp; Preview</a></li>
+            <li><a class="nav-link" href="analytics.html">Descriptive Analytics</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <p class="nav-group-label">Reuse &amp; Trust</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="agents.html">AI Coding Agent Guide</a></li>
+            <li><a class="nav-link" href="verification.html">Verification &amp; Disclosures</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <main id="main" class="content">
+      <p class="eyebrow">LensCore · Portable Swift Library</p>
+      <h1>Deterministic task scheduling, plan validation &amp; descriptive analytics</h1>
+      <p class="lead">MCAT Lens Open publishes <strong>LensCore</strong>, a dependency-free Swift package for offline-first, transparent calculations—built for study software and reusable in any scheduling, planning, or learning-analytics project.</p>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="install.html">Install &amp; Pin Revision</a>
+        <a class="btn btn-secondary" href="agents.html">AI Agent Component Map</a>
+        <a class="btn btn-secondary" href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open" rel="noopener noreferrer">View Source on GitHub</a>
+      </div>
+
+      <div class="callout callout-warn">
+        <p><strong>Public developer-alpha source (no version tag yet).</strong> This repository provides portable library source for experimentation and selective reuse, not a production-certified library or released macOS app. The native macOS application is not included on <code>main</code>; the separate <code>staging/native-preview</code> branch is an unfinished, unaccepted source reference only—do not run it with real data.</p>
+      </div>
+
+      <section class="facts" aria-label="Package summary">
+        <div class="fact">
+          <span class="fact-label">Toolchain</span>
+          <span class="fact-value">Swift 6.0+</span>
+        </div>
+        <div class="fact">
+          <span class="fact-label">Dependencies</span>
+          <span class="fact-value">Zero external</span>
+        </div>
+        <div class="fact">
+          <span class="fact-label">License</span>
+          <span class="fact-value">MIT (rights held)</span>
+        </div>
+        <div class="fact">
+          <span class="fact-label">Runtime AI / Network</span>
+          <span class="fact-value">None (pure local)</span>
+        </div>
+      </section>
+
+      <h2>What LensCore does</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Deadline-aware scheduling</h3>
+          <p>Allocate outstanding minutes across daily capacities, protected reservations, full-rest days, priorities, deadlines, and atomic or splittable tasks.</p>
+          <a class="card-link" href="scheduling.html">Scheduling reference →</a>
+        </article>
+        <article class="card">
+          <h3>Validation &amp; safe previews</h3>
+          <p>Verify stored allocations against constraints and preview capacity or rest-day edits without mutating the accepted plan.</p>
+          <a class="card-link" href="validation.html">Validation &amp; preview →</a>
+        </article>
+        <article class="card">
+          <h3>Descriptive analytics</h3>
+          <p>Compute weighted accuracy, exact-endpoint Wilson 95% intervals, percentage-point vs relative changes, bounded duration updates, and exam benchmarks.</p>
+          <a class="card-link" href="analytics.html">Analytics reference →</a>
+        </article>
+        <article class="card">
+          <h3>AI coding agent reuse</h3>
+          <p>Direct entry points, source/test links, invariants, and reuse rules so humans and coding agents extract only what they need.</p>
+          <a class="card-link" href="agents.html">Agent integration guide →</a>
+        </article>
+      </div>
+
+      <h2 id="quick-start">Quick-start example (non-MCAT)</h2>
+      <p>The library is domain-agnostic. Qualify <code>LensCore.Task</code> when Swift concurrency's <code>Task</code> is in scope.</p>
+      <div class="code-wrap">
+<pre><code>import LensCore
+
+let days = [
+    Day(index: 0, capacity: 120, reserved: 30),
+    Day(index: 1, capacity: 90)
+]
+let tasks = [
+    LensCore.Task(id: "project-research", minutes: 120,
+                  earliest: 0, deadline: 1, priority: 2)
+]
+let result = try plan(days: days, tasks: tasks)
+print(result.allocations) // 90 minutes on day 0, 30 on day 1
+print(result.unplaced)    // no remainder</code></pre>
+      </div>
+
+      <h3>Synthetic <code>LensDemo</code> output</h3>
+      <p>Observed from running <code>swift run LensDemo</code> on commit <code>ba7c8ac</code> (macOS arm64, Swift 6.4.4 with <code>MacOSX26.5.sdk</code>). All inputs in <code>LensDemo</code> are fabricated.</p>
+      <div class="code-wrap">
+<pre><code>MCAT Lens — synthetic proof of concept (NOT personal data)
+Practice accuracy: 70.2% → 76.4% (+6.2 percentage points)
+Suggested intervention: applicationPractice
+Recent official exam benchmark: 518.0 Observed range: 516...520 (not a prediction interval)
+Day 0: Kaplan circuits — 90m
+Day 2: Kaplan circuits — 30m
+Day 2: Remediation — 60m
+Day 3: Practice — 90m
+Day 4: Practice — 10m</code></pre>
+      </div>
+
+      <h2>At-a-glance limitations &amp; provenance</h2>
+      <ul>
+        <li><strong>Heuristic scheduler:</strong> <code>plan(days:tasks:)</code> is a deadline-aware greedy baseline, not an optimal constraint solver. Unplaced work does not prove infeasibility.</li>
+        <li><strong>Descriptive, not predictive:</strong> Wilson intervals assume suitable comparable trials; exam benchmarks summarize observed scores rather than predicting test day; intervention rules are illustrative examples, not validated MCAT cutoffs.</li>
+        <li><strong>Predominantly AI-generated development:</strong> Initiated by a student with no programming background using multiple AI systems to generate, revise, and inspect code, tests, and docs. Runtime behavior is strictly deterministic Swift with no AI calls or networking. Read the full <a href="verification.html#ai-disclosure">AI-assisted development disclosure</a>.</li>
+        <li><strong>No affiliation or promises:</strong> Independent project not affiliated with or endorsed by exam or study-material providers. No score improvement, performance superiority, or security audit is claimed.</li>
+      </ul>
+
+      <h2>Contribute &amp; report issues</h2>
+      <p>Small, reproducible fixes and honest technical criticism are welcome. Check existing <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/issues" rel="noopener noreferrer">GitHub Issues</a>, review <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/CONTRIBUTING.md" rel="noopener noreferrer">CONTRIBUTING.md</a> and <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/AGENTS.md" rel="noopener noreferrer">AGENTS.md</a>, and report sensitive security findings privately per <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/SECURITY.md" rel="noopener noreferrer">SECURITY.md</a>.</p>
+
+      <p class="page-meta">Documentation snapshot grounded in repository commit <code>ba7c8ac</code> (December 23, 2026).</p>
+
+      <div class="pager">
+        <span></span>
+        <a href="install.html">
+          <span class="pager-dir">Next</span>
+          <span class="pager-title">Installation &amp; Integration →</span>
+        </a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>MIT License · Copyright (c) 2026 MCAT Lens contributors · No analytics or trackers on this site.</span>
+      <nav class="footer-links" aria-label="Repository links">
+        <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open" rel="noopener noreferrer">Repository</a>
+        <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/LICENSE" rel="noopener noreferrer">License</a>
+        <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/CONTRIBUTING.md" rel="noopener noreferrer">Contributing</a>
+        <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/SECURITY.md" rel="noopener noreferrer">Security</a>
+        <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/AGENTS.md" rel="noopener noreferrer">AGENTS.md</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

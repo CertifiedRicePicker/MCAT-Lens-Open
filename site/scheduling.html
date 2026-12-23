@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Scheduling API — LensCore | MCAT Lens Open</title>
+  <meta name="description" content="API reference and contract for plan(days:tasks:), Day, Task, Allocation, Remainder, and Plan in LensCore. Deterministic deadline-aware greedy scheduling in Swift.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://certifiedricepicker.github.io/MCAT-Lens-Open/scheduling.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Task Scheduling API — LensCore">
+  <meta property="og:description" content="Deterministic deadline-aware greedy task allocator supporting capacities, reserved commitments, full-rest days, priorities, and atomic/splittable work.">
+  <meta property="og:url" content="https://certifiedricepicker.github.io/MCAT-Lens-Open/scheduling.html">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>try{var t=localStorage.getItem('lens-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="live-status" class="sr-only" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+      <a class="brand" href="./">
+        <img class="brand-mark" src="assets/icon.svg" alt="" width="26" height="26">
+        <span>MCAT Lens Open</span>
+        <span class="brand-tag">Alpha Source</span>
+      </a>
+      <div class="header-spacer"></div>
+      <div class="header-actions">
+        <button type="button" id="search-open" class="icon-btn search-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="search-backdrop" aria-label="Search documentation">
+          <span class="search-btn-left">
+            <svg class="btn-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg>
+            <span class="search-label">Search docs…</span>
+          </span>
+          <span class="kbd" aria-hidden="true">/</span>
+        </button>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to dark theme" aria-pressed="false">
+          <span class="theme-label">Dark</span>
+        </button>
+        <a class="icon-btn github-btn" href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open" rel="noopener noreferrer" aria-label="MCAT-Lens-Open on GitHub">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.55v-2.16c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.07.79 2.16v3.2c0 .3.21.66.8.55A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          <span class="github-label">GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="Search documentation" data-open="false">
+    <div class="search-dialog">
+      <div class="search-bar">
+        <label for="search-input" class="sr-only">Search documentation</label>
+        <input id="search-input" class="search-input" type="search" placeholder="Search APIs, guides, limits…" autocomplete="off">
+        <button type="button" id="search-close" class="icon-btn" aria-label="Close search">Esc</button>
+      </div>
+      <ul id="search-results" class="search-results" role="list"></ul>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar" aria-label="Documentation navigation" data-open="false">
+      <nav aria-label="Sections">
+        <div class="nav-group">
+          <p class="nav-group-label">Getting Started</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="./">Overview &amp; Status</a></li>
+            <li><a class="nav-link" href="install.html">Installation &amp; Integration</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <p class="nav-group-label">API Reference</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="scheduling.html" aria-current="page">Task Scheduling</a></li>
+            <li><a class="nav-link" href="validation.html">Plan Validation &amp; Preview</a></li>
+            <li><a class="nav-link" href="analytics.html">Descriptive Analytics</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <p class="nav-group-label">Reuse &amp; Trust</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="agents.html">AI Coding Agent Guide</a></li>
+            <li><a class="nav-link" href="verification.html">Verification &amp; Disclosures</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <main id="main" class="content">
+      <p class="eyebrow">API Reference · Core.swift</p>
+      <h1>Task Scheduling</h1>
+      <p class="lead"><code>plan(days:tasks:)</code> allocates outstanding minutes across caller-supplied day capacities while preserving protected reservations and full-rest days. Source: <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/prototype/Sources/LensCore/Core.swift" rel="noopener noreferrer"><code>prototype/Sources/LensCore/Core.swift</code></a>.</p>
+
+      <h2 id="rules">Contract &amp; ordering rules</h2>
+      <ul>
+        <li><strong>Day constraints:</strong> Day indices must be unique nonnegative integers. <code>capacity</code> and <code>reserved</code> are nonnegative minutes. A full-rest day (<code>rest: true</code>) has zero flexible capacity.</li>
+        <li><strong>Protected conflicts:</strong> Reservations above capacity or on a rest day emit warnings in <code>Plan.warnings</code>. The allocator does <em>not</em> delete protected commitments.</li>
+        <li><strong>Task constraints:</strong> IDs must be unique and nonempty. Supply positive outstanding <code>minutes</code>, inclusive <code>earliest</code> and <code>deadline</code> indices (<code>deadline &gt;= earliest</code>), integer <code>priority</code>, and <code>splittable</code>. Invalid input throws <code>PlanError.invalidInput</code>.</li>
+        <li><strong>Deterministic task sort:</strong>
+          <ol>
+            <li>Earlier <code>deadline</code> first.</li>
+            <li>Higher numeric <code>priority</code> breaks deadline ties.</li>
+            <li>Atomic (<code>splittable == false</code>) precedes splittable at equal deadline and priority.</li>
+            <li>Lexicographically smaller <code>id</code> breaks remaining ties.</li>
+          </ol>
+        </li>
+        <li><strong>Placement order:</strong> Days are scanned in ascending <code>index</code> order within <code>earliest...deadline</code>. Atomic tasks must fit entirely on a single day.</li>
+        <li><strong>Empty day list (CORE-02):</strong> Passing <code>days: []</code> is valid—nothing can be placed, and every task's full minutes appear in <code>unplaced</code> with an explanatory warning.</li>
+        <li><strong>Input order independence:</strong> Permuting input <code>days</code> or <code>tasks</code> produces identical output.</li>
+      </ul>
+
+      <h2>Public API signatures</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Symbol</th>
+              <th scope="col">Signature / Fields</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Day</code></td>
+              <td><code>index: Int</code>, <code>capacity: Int</code>, <code>reserved: Int = 0</code>, <code>rest: Bool = false</code></td>
+              <td><code>Codable, Equatable, Sendable</code>. Flexible capacity is <code>rest ? 0 : max(0, capacity - reserved)</code>.</td>
+            </tr>
+            <tr>
+              <td><code>Task</code></td>
+              <td><code>id: String</code>, <code>minutes: Int</code>, <code>earliest: Int</code>, <code>deadline: Int</code>, <code>priority: Int</code>, <code>splittable: Bool = true</code></td>
+              <td><code>Codable, Equatable, Sendable</code>. Qualify as <code>LensCore.Task</code> alongside Swift concurrency.</td>
+            </tr>
+            <tr>
+              <td><code>Allocation</code></td>
+              <td><code>task: String</code>, <code>day: Int</code>, <code>minutes: Int</code></td>
+              <td><code>Codable, Equatable, Sendable</code>. One daily total per task placement.</td>
+            </tr>
+            <tr>
+              <td><code>Remainder</code></td>
+              <td><code>task: String</code>, <code>minutes: Int</code></td>
+              <td><code>Codable, Equatable, Sendable</code>. Explicitly reported unplaced minutes.</td>
+            </tr>
+            <tr>
+              <td><code>Plan</code></td>
+              <td><code>allocations: [Allocation]</code>, <code>unplaced: [Remainder]</code>, <code>warnings: [String]</code></td>
+              <td><code>Codable, Equatable, Sendable</code>.</td>
+            </tr>
+            <tr>
+              <td><code>PlanError</code></td>
+              <td><code>case invalidInput</code></td>
+              <td>Conforms to <code>Error</code>.</td>
+            </tr>
+            <tr>
+              <td><code>plan(days:tasks:)</code></td>
+              <td><code>throws -&gt; Plan</code></td>
+              <td>Pure deterministic function. Conserves task minutes: placed + unplaced == requested.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Example (from <code>LensDemo</code>)</h2>
+      <p>Multi-day schedule with protected daily reservations, a full-rest day (day 1), and three synthetic tasks from <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/prototype/Sources/LensDemo/main.swift" rel="noopener noreferrer"><code>prototype/Sources/LensDemo/main.swift</code></a>:</p>
+      <div class="code-wrap">
+<pre><code>let tasks = [
+    Task(id: "Kaplan circuits", minutes: 120, earliest: 0, deadline: 3, priority: 2),
+    Task(id: "Practice", minutes: 100, earliest: 0, deadline: 4, priority: 3),
+    Task(id: "Remediation", minutes: 60, earliest: 0, deadline: 4, priority: 4)
+]
+let days = (0..&lt;5).map {
+    Day(index: $0, capacity: 150, reserved: $0 == 1 ? 0 : 60, rest: $0 == 1)
+}
+let result = try plan(days: days, tasks: tasks)
+// Day 0: Kaplan circuits — 90m
+// Day 2: Kaplan circuits — 30m
+// Day 2: Remediation — 60m
+// Day 3: Practice — 90m
+// Day 4: Practice — 10m</code></pre>
+      </div>
+
+      <div class="callout callout-warn">
+        <p><strong>Greedy baseline limitation (CORE-03):</strong> <code>plan(days:tasks:)</code> is <em>not</em> an optimal constraint solver. A greedy ordering can leave work unplaced even when another valid placement exists—a case explicitly covered by regression test <code>testGreedyUnplacedDoesNotClaimInfeasibilityWhenWitnessExists</code>. It is also a day-total model (no clock times, time zones, or task dependency graph) with worst-case task-by-day scanning. No large-scale performance superiority is claimed.</p>
+      </div>
+
+      <h2>Related regression tests</h2>
+      <p>Covered in <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/prototype/Tests/LensCoreTests/CoreTests.swift" rel="noopener noreferrer"><code>CoreTests.swift</code></a>:</p>
+      <ul>
+        <li><code>testRestAndReservedCapacity</code> — skips rest day and respects reserved minutes.</li>
+        <li><code>testAtomicDeadlineAndOverflow</code> — atomic tasks stay whole or remain unplaced.</li>
+        <li><code>testEmptyDaysConserveTasks</code> — empty day list preserves full unplaced remainders (CORE-02).</li>
+        <li><code>testInvalidAndConflict</code> — rejects negative capacities and duplicate day indices; emits both rest and over-capacity warnings.</li>
+        <li><code>test120DayCapacityAndConservation</code> — 120 days, 250 synthetic tasks conserving total minutes and window bounds.</li>
+        <li><code>testProtectedReservationsRestNonadjacentAndDeterminism</code> — nonadjacent day indices and permuted input invariance.</li>
+        <li><code>testProtectedShortfallAndRestReservationWarnings</code> — verifies warning messages for excess reservations and rest conflicts.</li>
+        <li><code>testGreedyUnplacedDoesNotClaimInfeasibilityWhenWitnessExists</code> — ensures warnings never falsely claim infeasibility.</li>
+      </ul>
+
+      <div class="pager">
+        <a href="install.html">
+          <span class="pager-dir">Previous</span>
+          <span class="pager-title">← Installation &amp; Integration</span>
+        </a>
+        <a href="validation.html">
+          <span class="pager-dir">Next</span>
+          <span class="pager-title">Plan Validation &amp; Preview →</span>
+        </a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>MIT License · Copyright (c) 2026 MCAT Lens contributors · No analytics or trackers on this site.</span>
+      <nav class="footer-links" aria-label="Repository links">
+        <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open" rel="noopener noreferrer">Repository</a>
+        <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/LICENSE" rel="noopener noreferrer">License</a>
+        <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/CONTRIBUTING.md" rel="noopener noreferrer">Contributing</a>
+        <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/SECURITY.md" rel="noopener noreferrer">Security</a>
+        <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/AGENTS.md" rel="noopener noreferrer">AGENTS.md</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

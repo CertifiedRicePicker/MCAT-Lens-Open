@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verification, Limitations &amp; Disclosures — LensCore | MCAT Lens Open</title>
+  <meta name="description" content="Executed test matrix across Linux and macOS, CI runs, known-issues index, AI-assisted development disclosure, MIT license scope, and contribution/security links.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://certifiedricepicker.github.io/MCAT-Lens-Open/verification.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Verification, Limitations &amp; Disclosures — LensCore">
+  <meta property="og:description" content="Exact executed checks, open verification gaps, AI-assisted development provenance disclosure, and MIT license terms for MCAT Lens Open.">
+  <meta property="og:url" content="https://certifiedricepicker.github.io/MCAT-Lens-Open/verification.html">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>try{var t=localStorage.getItem('lens-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="live-status" class="sr-only" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+      <a class="brand" href="./">
+        <img class="brand-mark" src="assets/icon.svg" alt="" width="26" height="26">
+        <span>MCAT Lens Open</span>
+        <span class="brand-tag">Alpha Source</span>
+      </a>
+      <div class="header-spacer"></div>
+      <div class="header-actions">
+        <button type="button" id="search-open" class="icon-btn search-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="search-backdrop" aria-label="Search documentation">
+          <span class="search-btn-left">
+            <svg class="btn-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg>
+            <span class="search-label">Search docs…</span>
+          </span>
+          <span class="kbd" aria-hidden="true">/</span>
+        </button>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to dark theme" aria-pressed="false">
+          <span class="theme-label">Dark</span>
+        </button>
+        <a class="icon-btn github-btn" href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open" rel="noopener noreferrer" aria-label="MCAT-Lens-Open on GitHub">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.55v-2.16c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.07.79 2.16v3.2c0 .3.21.66.8.55A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          <span class="github-label">GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="Search documentation" data-open="false">
+    <div class="search-dialog">
+      <div class="search-bar">
+        <label for="search-input" class="sr-only">Search documentation</label>
+        <input id="search-input" class="search-input" type="search" placeholder="Search APIs, guides, limits…" autocomplete="off">
+        <button type="button" id="search-close" class="icon-btn" aria-label="Close search">Esc</button>
+      </div>
+      <ul id="search-results" class="search-results" role="list"></ul>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar" aria-label="Documentation navigation" data-open="false">
+      <nav aria-label="Sections">
+        <div class="nav-group">
+          <p class="nav-group-label">Getting Started</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="./">Overview &amp; Status</a></li>
+            <li><a class="nav-link" href="install.html">Installation &amp; Integration</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <p class="nav-group-label">API Reference</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="scheduling.html">Task Scheduling</a></li>
+            <li><a class="nav-link" href="validation.html">Plan Validation &amp; Preview</a></li>
+            <li><a class="nav-link" href="analytics.html">Descriptive Analytics</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <p class="nav-group-label">Reuse &amp; Trust</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="agents.html">AI Coding Agent Guide</a></li>
+            <li><a class="nav-link" href="verification.html" aria-current="page">Verification &amp; Disclosures</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <main id="main" class="content">
+      <p class="eyebrow">Trust &amp; Governance</p>
+      <h1>Verification, Limitations &amp; Disclosures</h1>
+      <p class="lead">Honest record of executed checks, exact tested revisions, unresolved limitations, AI-assisted development provenance, and licensing. Full historical log: <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/docs/VERIFICATION.md" rel="noopener noreferrer"><code>docs/VERIFICATION.md</code></a>.</p>
+
+      <h2>Executed verification matrix</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Revision / Scope</th>
+              <th scope="col">Environment</th>
+              <th scope="col">Observed result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Dec 23, 2026</td>
+              <td><code>ba7c8ac</code> (root &amp; nested packages + <code>LensDemo</code>)</td>
+              <td>macOS arm64, Swift 6.4.4, <code>MacOSX26.5.sdk</code>*</td>
+              <td><span class="status-pill pill-ok">33/33 passed</span> (both manifests, 2 suites) + <code>LensDemo</code> exit 0</td>
+            </tr>
+            <tr>
+              <td>Dec 20, 2026</td>
+              <td>PR #9 <code>cb50b7e</code> (<code>Portable Swift CI</code>)</td>
+              <td>GitHub Actions <code>ubuntu-24.04</code> (<a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/actions/runs/50588446220" rel="noopener noreferrer">run 50588446220</a>)</td>
+              <td><span class="status-pill pill-ok">Success</span> (root tests, demo, nested tests steps passed)</td>
+            </tr>
+            <tr>
+              <td>Dec 15, 2026</td>
+              <td><code>badf21e</code> (duration-estimator bounds)</td>
+              <td>Hosted Ubuntu 24.04, Swift 6.4.3 (<a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Lab/actions/runs/49505322784" rel="noopener noreferrer">run 49505322784</a>)</td>
+              <td><span class="status-pill pill-ok">30/30 passed</span> root + synthetic demo</td>
+            </tr>
+            <tr>
+              <td>Dec 15, 2026</td>
+              <td><code>aa5e445</code> (CORE-05 + remote SwiftPM consumer)</td>
+              <td>Swift 6.2.1 Linux &amp; hosted Swift 6.4.3 (<a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Lab/actions/runs/49491116447" rel="noopener noreferrer">run 49491116447</a>)</td>
+              <td><span class="status-pill pill-ok">27/27 passed</span> + pinned remote consumer resolved &amp; ran</td>
+            </tr>
+            <tr>
+              <td>Dec 15, 2026</td>
+              <td>CORE-01 &amp; CORE-02 repairs</td>
+              <td>Swift 6.2.1 Linux &amp; lab CI (<a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Lab/actions/runs/49485504258" rel="noopener noreferrer">run 49485504258</a>)</td>
+              <td><span class="status-pill pill-ok">23/23 passed</span> root &amp; nested + demo</td>
+            </tr>
+            <tr>
+              <td>Dec 14, 2026</td>
+              <td><code>6381e35</code> (initial portable export)</td>
+              <td>x86_64 Linux, Swift 6.2.1</td>
+              <td><span class="status-pill pill-ok">19/19 passed</span> root, nested, demo &amp; local consumer</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>*Local macOS note: In the Dec 23, 2026 verification environment, the default symlinked <code>MacOSX27.3.sdk</code> was built with <code>swiftlang-6.4.4.3.15</code> while the installed compiler was <code>swiftlang-6.4.4.3.6</code>, causing a Swift interface mismatch. Re-running with the co-installed <code>MacOSX26.5.sdk</code> succeeded cleanly (33/33 root &amp; nested, <code>LensDemo</code> exit 0). Clean default-SDK macOS verification remains open.</p>
+
+      <h2>Known issues &amp; release readiness</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Status</th>
+              <th scope="col">Summary</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/issues/1" rel="noopener noreferrer">CORE-01</a></td>
+              <td><span class="status-pill pill-ok">Closed</span></td>
+              <td><code>relativeChange</code> returns <code>nil</code> instead of nonfinite overflow results.</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/issues/2" rel="noopener noreferrer">CORE-02</a></td>
+              <td><span class="status-pill pill-ok">Closed</span></td>
+              <td>Empty day lists reconcile consistently across <code>plan</code> and <code>validateStudyPlan</code>; preview still requires an existing day.</td>
+            </tr>
+            <tr>
+              <td>CORE-03</td>
+              <td><span class="status-pill pill-info">Limitation</span></td>
+              <td>Greedy scheduler is a baseline heuristic, not an optimal solver. Unplaced work never proves infeasibility.</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/issues/4" rel="noopener noreferrer">CORE-04</a></td>
+              <td><span class="status-pill pill-ok">Closed</span></td>
+              <td>Revision-pinned remote SwiftPM consumer verified on Linux (<code>aa5e445</code>). Version-tag consumption remains open.</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/issues/3" rel="noopener noreferrer">CORE-05</a></td>
+              <td><span class="status-pill pill-ok">Closed</span></td>
+              <td>Conflicting eligible same-ID/day exam totals are excluded deterministically instead of depending on input order.</td>
+            </tr>
+            <tr>
+              <td>NATIVE-01..03</td>
+              <td><span class="status-pill pill-warn">Open (separate branch)</span></td>
+              <td>Workspace isolation, diagnostics, and fixture/packaging blockers apply to the unaccepted <code>staging/native-preview</code> branch only—not <code>LensCore</code>.</td>
+            </tr>
+            <tr>
+              <td>RELEASE-01</td>
+              <td><span class="status-pill pill-info">Source visible</span></td>
+              <td>Public source approved by separate AI review (Dec 14, 2026); screening is not exhaustive privacy/legal clearance.</td>
+            </tr>
+            <tr>
+              <td>EVIDENCE-01</td>
+              <td><span class="status-pill pill-warn">Unverified</span></td>
+              <td>No demonstrated score improvement, comparative performance superiority, or professional security audit.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Remaining gaps</h2>
+      <ul>
+        <li>No semantic version tag or Swift Package Index listing has been published yet.</li>
+        <li>No fresh remote SwiftPM consumer run has been executed against post-<code>aa5e445</code> commits on <code>main</code>.</li>
+        <li>Default-SDK macOS verification without overriding <code>SDKROOT</code> remains open.</li>
+        <li>No formal performance benchmark, educational efficacy study, or independent human security audit has been completed.</li>
+      </ul>
+
+      <h2 id="ai-disclosure">AI-assisted development disclosure</h2>
+      <p>The project was initiated by a student with no programming background as a multi-AI &ldquo;vibe coding&rdquo; experiment. Multiple AI systems generated and revised much of the source code, tests, and documentation and helped inspect and coordinate the work. The human maintainer directs the project, makes decisions, and provides feedback; they do not claim to have personally written the code or to be a professional software engineer. Git commit attribution identifies the account recording a change, not necessarily the person or AI that authored its contents. Exact per-line or per-model attribution is not available.</p>
+      <p>AI-generated code and AI review can contain errors, including errors shared between contributors and their tests. Evaluate the implementation, evidence, license status, and suitability for your use rather than relying on AI agreement or commit counts.</p>
+      <p><strong>Runtime distinction:</strong> This disclosure describes development provenance, not runtime behavior. <code>LensCore</code> executes deterministic local Swift calculations with zero AI models, network calls, or telemetry.</p>
+
+      <h2 id="license">License, provenance &amp; policies</h2>
+      <ul>
+        <li><strong>MIT License:</strong> Applies to material the contributors have rights to license (<a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/LICENSE" rel="noopener noreferrer">LICENSE</a>). It does not assert copyright over every AI-generated line or override third-party rights.</li>
+        <li><strong>Zero external SwiftPM dependencies:</strong> <code>LensCore</code> uses only Swift and Foundation. No GRDB source, commercial study materials, or PDF fixtures are distributed in this repository.</li>
+        <li><strong>No affiliation:</strong> Independent project not affiliated with or endorsed by exam or study-material providers. All demo and test inputs are fabricated.</li>
+        <li><strong>Contributing:</strong> Follow <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/CONTRIBUTING.md" rel="noopener noreferrer">CONTRIBUTING.md</a> and <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/CODE_OF_CONDUCT.md" rel="noopener noreferrer">CODE_OF_CONDUCT.md</a>. Disclose material AI involvement and include reproducible synthetic tests.</li>
+        <li><strong>Security:</strong> Do not post credentials, real study data, or exploit details in public issues. See <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/SECURITY.md" rel="noopener noreferrer">SECURITY.md</a>.</li>
+      </ul>
+
+      <div class="pager">
+        <a href="agents.html">
+          <span class="pager-dir">Previous</span>
+          <span class="pager-title">← AI Coding Agent Guide</span>
+        </a>
+        <span></span>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>MIT License · Copyright (c) 2026 MCAT Lens contributors · No analytics or trackers on this site.</span>
+      <nav class="footer-links" aria-label="Repository links">
+        <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open" rel="noopener noreferrer">Repository</a>
+        <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/LICENSE" rel="noopener noreferrer">License</a>
+        <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/CONTRIBUTING.md" rel="noopener noreferrer">Contributing</a>
+        <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/SECURITY.md" rel="noopener noreferrer">Security</a>
+        <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/AGENTS.md" rel="noopener noreferrer">AGENTS.md</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

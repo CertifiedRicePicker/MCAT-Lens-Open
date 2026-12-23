@@ -1,0 +1,8 @@
+# NOTE (RFC 9309): Crawlers fetch robots.txt only from the origin root
+# (https://certifiedricepicker.github.io/robots.txt), not from a project subpath.
+# This file takes effect only if served from a custom domain root or copied into
+# a CertifiedRicePicker.github.io user-site repository.
+User-agent: *
+Allow: /
+
+Sitemap: https://certifiedricepicker.github.io/MCAT-Lens-Open/sitemap.xml

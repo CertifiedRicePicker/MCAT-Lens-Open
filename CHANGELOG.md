@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased — public developer-alpha source
+## 0.1.0-alpha.1 — public developer alpha (December 23, 2026)
 
-Source visibility opened on December 14, 2026, following a bounded independent AI publication review. No version tag or packaged release has been created yet. The first planned release is a portable LensCore developer alpha, not an installable macOS application.
+Source visibility opened on December 14, 2026, following a bounded independent AI publication review. The [first versioned prerelease](https://github.com/CertifiedRicePicker/MCAT-Lens-Open/releases/tag/0.1.0-alpha.1) was published December 23, 2026 at commit `71351a6ce6fb10b28a6300462e5d4800d6c3ac8c`. It is a portable LensCore developer alpha, not an installable macOS application.
 
 - Dependency-free Swift planning, validation, preview and descriptive analytics library with a CLI example and regression tests.
 - Historical verification: Swift 6.2.1 on x86_64 Linux; root and nested test suites and a local consumer passed on the recorded source snapshot. See [verification](docs/VERIFICATION.md) for precise scope.
@@ -19,7 +19,7 @@ Source visibility opened on December 14, 2026, following a bounded independent A
   - Added explicit non-failable public memberwise initializers for `Allocation`, `Remainder`, and `Plan` while keeping `Benchmark` and output-only result structs internally initialized.
   - Added seeded planner/preview property tests (`PlannerReliabilityPropertyTests.swift`, 3 test declarations covering 850 deterministic seeded scenarios).
   - Replaced commercial brand labels in synthetic examples (`LensDemo`, `StudyPrioritiesTests`, docs/site) with neutral `"Circuit review"`.
-  - Local macOS Swift 6.4.4 verification (default `MacOSX.sdk` / `MacOSX27.3.sdk` with writable scratch module caches): 70/70 root and nested tests, `LensDemo`, external non-`@testable` consumer (21 intervention parity checks), and negative internal-init compile checks passed. Hosted Linux CI for this batch and semantic version tagging remain pending.
-- Greedy scheduling remains a documented limitation. Version-tag consumption verification remains open. No versioned release or native acceptance is implied.
+  - Local macOS Swift 6.4.4 verification (default `MacOSX.sdk` / `MacOSX27.3.sdk` with writable scratch module caches): 70/70 root and nested tests, `LensDemo`, external non-`@testable` consumer (21 intervention parity checks), and negative internal-init compile checks passed. Hosted Linux CI for this batch remains pending in this verification record; the tag was subsequently published.
+- Greedy scheduling remains a documented limitation. Version-tag consumption verification remains open. The prerelease does not imply stable API, verified tagged consumption, or native acceptance.
 
 Future releases should identify the exact revision, compatibility, meaningful changes, known limitations and verification. A 0.x release does not promise stable API or production readiness.

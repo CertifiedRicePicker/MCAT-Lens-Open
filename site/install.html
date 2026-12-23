@@ -116,7 +116,7 @@ swift run LensDemo</code></pre>
       </div>
 
       <h2 id="remote-consumer">Using LensCore from another Swift package</h2>
-      <p>Because no semantic version tag exists yet, pin an exact Git commit revision rather than tracking a moving branch. The manifest below matches the exact example in <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/docs/LENSCORE.md#using-lenscore-from-another-swift-package" rel="noopener noreferrer"><code>docs/LENSCORE.md</code></a>:</p>
+      <p>The <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/releases/tag/0.1.0-alpha.1" rel="noopener noreferrer">0.1.0-alpha.1 developer prerelease</a> exists, but version-tag consumption has not yet been verified. Pin the exact previously verified Git commit revision rather than tracking a moving branch. The manifest below matches the exact example in <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/docs/LENSCORE.md#using-lenscore-from-another-swift-package" rel="noopener noreferrer"><code>docs/LENSCORE.md</code></a>:</p>
       <div class="code-wrap">
 <pre><code>// swift-tools-version: 6.0
 import PackageDescription
@@ -202,7 +202,7 @@ let package = Package(
       <ul>
         <li>Qualify <code>LensCore.Task</code> when Swift concurrency's <code>Task</code> is also in scope.</li>
         <li>Keep the MIT copyright and permission notices from <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/LICENSE" rel="noopener noreferrer">LICENSE</a> where required.</li>
-        <li>No semantic version tag exists yet, so Swift Package Index tag-based versioning is not yet configured. See <a href="verification.html">verification &amp; open gaps</a>.</li>
+        <li>The first prerelease tag exists and the <a href="https://github.com/SwiftPackageIndex/PackageList/pull/16939" rel="noopener noreferrer">Swift Package Index submission was merged</a>; listing, compatibility results and version-tag consumption have not yet been independently verified. See <a href="verification.html">verification &amp; open gaps</a>.</li>
       </ul>
 
       <div class="pager">

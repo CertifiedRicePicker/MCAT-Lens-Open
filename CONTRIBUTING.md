@@ -4,7 +4,7 @@ Prefer one useful, narrow improvement with an understandable reproduction over s
 
 Use fabricated examples. Never attach textbooks, copyrighted question banks, real study databases, backups, credentials, provider sessions, private logs or personally identifying paths. Keep the portable library deterministic and free of third-party dependencies. Preserve constraints, distinguish missing from zero, and do not present heuristics as optimal or descriptive ranges as predictions.
 
-MIT has been selected for material the contributors have rights to license; experimental source is public, with no versioned release yet. Propose changes by pull request; contributions must be code the contributor has rights to submit under the project's license. AI-assisted changes are welcome with careful review and honest provenance.
+MIT has been selected for material the contributors have rights to license; experimental source is public, with a [0.1.0-alpha.1 developer prerelease](https://github.com/CertifiedRicePicker/MCAT-Lens-Open/releases/tag/0.1.0-alpha.1) and no stable release. Propose changes by pull request; contributions must be code the contributor has rights to submit under the project's license. AI-assisted changes are welcome with careful review and honest provenance.
 
 ## AI-generated contributions and evidence
 

@@ -17,15 +17,16 @@ This disclosure concerns development provenance, not runtime behavior: the porta
 ## What LensCore does
 
 - Allocate outstanding work against daily capacity, reservations, deadlines, priorities, rest and split/atomic constraints.
-- Validate plans and preview changes without mutating the accepted plan.
+- Validate plans, construct `Allocation`/`Remainder`/`Plan` values externally, and preview changes without mutating the accepted plan.
 - Calculate weighted accuracy, percentage-point changes, Wilson intervals and duration estimates.
-- Provide descriptive exam summaries and experimental study-intervention rules.
+- Compare scoped practice trends across equal, nonoverlapping periods without pooling across providers, topics, attempt kinds or timing.
+- Provide descriptive exam summaries, component-level intervention explanations and categorical study-priority ordering.
 
 These are deterministic Swift functions, not an AI service. No API keys, external packages, databases or personal information are needed for the library or demo.
 
 ## Try the package
 
-Use an installed Swift 6 toolchain with Swift Testing support. The manifest declares macOS 14 as the minimum Apple platform; the core has historically been exercised on Linux with Swift 6.2.1. The exported root and nested packages were verified on x86_64 Linux with Swift 6.2.1: 19/19 tests each, demo and an external local-package consumer passed. On December 15, the CORE-01/02 repairs passed 23/23 tests through both package manifests on Swift 6.2.1 Linux, and the root demo ran successfully. The matching nested source also passed 23/23 on Swift 6.4.3 Linux in the public laboratory. The CORE-05 benchmark reconciliation and corrected synthetic fixtures then passed 27/27 root tests on Swift 6.2.1 Linux and 27/27 root and matching laboratory nested tests on Swift 6.4.3 Ubuntu 24.04. The root demo and a separate revision-pinned remote SwiftPM consumer also ran successfully on the hosted runner. The duration-estimator bounds repair then passed 30/30 root tests and the synthetic demo on hosted Swift 6.4.3 Linux, with the identical nested package inputs previously passing 30/30 in laboratory CI. See [verification](docs/VERIFICATION.md). Fresh macOS and version-tag consumption verification remain open.
+Use an installed Swift 6 toolchain with Swift Testing support. The manifest declares macOS 14 as the minimum Apple platform; the core has historically been exercised on Linux with Swift 6.2.1 and Swift 6.4.3. On December 14, the exported root and nested packages passed 19/19 tests each on x86_64 Linux (Swift 6.2.1). Subsequent December 15 promotions passed 23/23 (CORE-01/02), 27/27 (CORE-05 plus a revision-pinned remote SwiftPM consumer on hosted Swift 6.4.3 Ubuntu 24.04), and 30/30 (duration-estimator bounds on hosted Swift 6.4.3 Linux). On December 23, adding scoped practice trends, intervention explanations, categorical study priorities, explicit `Allocation`/`Remainder`/`Plan` initializers, and the seeded planner/preview property suite passed 70/70 test declarations in 5 suites on both root and nested manifests on arm64 macOS (Swift 6.4.4, default `MacOSX.sdk` / `MacOSX27.3.sdk` with writable scratch module caches), along with `LensDemo`, a local non-`@testable` consumer (21 intervention boundary parity cases), and compile-time checks confirming `Benchmark` and output-only structs stay internally initialized. See [verification](docs/VERIFICATION.md). Hosted Linux CI for this batch and version-tag consumption remain pending.
 
 From the repository root:
 
@@ -63,10 +64,13 @@ Start with the relevant source and tests instead of copying an entire applicatio
 
 | Problem | Entry point | Source |
 | --- | --- | --- |
-| Deadline-aware task scheduling with capacity, priorities, protected commitments and atomic/splittable tasks | `Day`, `Task`, `plan(days:tasks:)` | [Core.swift](prototype/Sources/LensCore/Core.swift) |
+| Deadline-aware task scheduling with capacity, priorities, protected commitments and atomic/splittable tasks | `Day`, `Task`, `Allocation`, `Remainder`, `Plan`, `plan(days:tasks:)` | [Core.swift](prototype/Sources/LensCore/Core.swift) |
 | Validate an accepted allocation; preview a capacity or rest-day edit without mutating it | `validateStudyPlan`, `previewStudyDayChange` | [StudyDayPreview.swift](prototype/Sources/LensCore/StudyDayPreview.swift) |
+| Seeded property tests for planner legality, warning propagation, invalid-input rejection and determinism | `PlannerReliabilityPropertyTests` (850 seeded cases) | [PlannerReliabilityPropertyTests.swift](prototype/Tests/LensCoreTests/PlannerReliabilityPropertyTests.swift) |
 | Weighted accuracy, Wilson intervals, percentage-point and relative changes | `Counts`, `percentagePointChange`, `relativeChange` | [Core.swift](prototype/Sources/LensCore/Core.swift) |
-| Simple duration estimates, descriptive exam benchmarks and example intervention heuristics | `nextDurationEstimate`, `benchmark`, `intervention` | [Core.swift](prototype/Sources/LensCore/Core.swift) |
+| Scoped practice trend comparison across equal, nonoverlapping periods (no pooled accuracy) | `PracticeScope`, `PracticeRecord`, `PracticePeriod`, `practiceTrend` | [PracticeTrend.swift](prototype/Sources/LensCore/PracticeTrend.swift) |
+| Simple duration estimates, descriptive exam benchmarks and explained intervention heuristics | `nextDurationEstimate`, `benchmark`, `intervention`, `interventionAssessment` | [Core.swift](prototype/Sources/LensCore/Core.swift) |
+| Categorical study-priority ordering from intervention evidence and unplaced work | `StudyArea`, `StudyPriorityKind`, `StudyPriority`, `studyPriorities` | [StudyPriorities.swift](prototype/Sources/LensCore/StudyPriorities.swift) |
 
 Read the [API contracts and examples](docs/LENSCORE.md), [regression tests](prototype/Tests/LensCoreTests) and [verification evidence](docs/VERIFICATION.md). Inspect the implementation and run the relevant tests against your own requirements before adapting it. The planner is a heuristic, not an optimal constraint solver; analytics are descriptive, not calibrated predictions. Retain the MIT copyright and permission notices where required, check provenance and pin the revision you use.
 

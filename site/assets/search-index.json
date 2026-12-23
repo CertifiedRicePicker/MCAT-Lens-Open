@@ -77,11 +77,32 @@
     "summary": "Overflow-safe relativeChange returning nil for nonfinite results (CORE-01) and bounded exponential nextDurationEstimate."
   },
   {
-    "title": "Exam Benchmarks & Interventions",
+    "title": "Exam Benchmarks & Explained Interventions",
     "section": "API Reference",
     "url": "analytics.html#benchmarks",
-    "keywords": "exam benchmark intervention conflicting duplicates same day core-05 descriptive prediction",
-    "summary": "Deterministic duplicate reconciliation for conflicting same-ID/day exams (CORE-05) and illustrative intervention rules."
+    "keywords": "exam benchmark intervention interventionassessment componentevidence conflicting duplicates same day core-05 descriptive prediction internal init",
+    "summary": "Deterministic duplicate reconciliation for conflicting same-ID/day exams (CORE-05), internal-init Benchmark output, and component-level intervention explanations."
+  },
+  {
+    "title": "Scoped Practice Trends",
+    "section": "API Reference",
+    "url": "analytics.html#trends",
+    "keywords": "practicetrend practicescope practicerecord practiceperiod practicescopetrend practiceevidence practicetrenderror wilson no pooling",
+    "summary": "Compare observed accuracy per provider/topic/attempt/timing scope across equal, nonoverlapping periods without pooling across scopes."
+  },
+  {
+    "title": "Categorical Study Priorities",
+    "section": "API Reference",
+    "url": "analytics.html#priorities",
+    "keywords": "studypriorities studyarea studyprioritykind studypriority studypriorityerror unplaced heuristic namespace remainder",
+    "summary": "Order study actions categorically from intervention evidence and unplaced planner work, keeping missing evidence distinct from weakness."
+  },
+  {
+    "title": "Seeded Property Tests & Explicit Plan Initializers",
+    "section": "API Reference",
+    "url": "scheduling.html",
+    "keywords": "plannerreliabilitypropertytests seeded property allocation remainder plan public init benchmark internal",
+    "summary": "850 seeded planner and preview property scenarios plus explicit public initializers for Allocation, Remainder, and Plan while keeping Benchmark restricted."
   },
   {
     "title": "AI Coding Agent Guide",
@@ -94,8 +115,8 @@
     "title": "Verification Evidence & Limitations",
     "section": "Project Info",
     "url": "verification.html",
-    "keywords": "verification tests 33 30 27 23 19 macos linux ci github actions issues core-01 core-02 core-03 core-04 core-05 native-01",
-    "summary": "Test execution matrix across macOS arm64 and Linux toolchains, CI run links, known-issues index, and open verification gaps."
+    "keywords": "verification tests 70 850 33 30 27 23 19 macos linux module cache ci github actions issues core-01 core-02 core-03 core-04 core-05 native-01",
+    "summary": "Test execution matrix across macOS arm64 (default SDK with writable module cache) and Linux toolchains, CI run links, known-issues index, and open verification gaps."
   },
   {
     "title": "AI-Assisted Development Disclosure",

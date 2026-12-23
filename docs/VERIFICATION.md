@@ -128,3 +128,39 @@ Hosted logs showed nonfatal `safeExec` signal 32/33 warnings on executable launc
 Selective reuse of AI-assisted [laboratory PR #7](https://github.com/CertifiedRicePicker/MCAT-Lens-Lab/pull/7), preserving existing input validation and the weighted update while bounding the result to the two positive finite durations. Regression tests cover ordinary values, endpoints, invalid inputs and extreme/subnormal values. The laboratory nested suite passed 30/30 in [run 49495698209](https://github.com/CertifiedRicePicker/MCAT-Lens-Lab/actions/runs/49495698209). The exact two accepted source/test blobs are reused in public candidate `badf21e69d670b793d7cca5785682543fa4700d3` (tree `17afeeb6c0232b211172c2355eb77880c25adefe`); the other five package inputs are unchanged.
 
 The one-time verification-only [laboratory PR #9](https://github.com/CertifiedRicePicker/MCAT-Lens-Lab/pull/9) [run 49505322784](https://github.com/CertifiedRicePicker/MCAT-Lens-Lab/actions/runs/49505322784) fetched that exact public revision, verified its SHA and executed on the standard Ubuntu 24.04 runner with Swift 6.4.3. Actual logs show 30/30 public root tests passed and the synthetic LensDemo ran successfully (nonfatal safeExec signal warnings). The laboratory's separate 35/35 run in the same job includes additional planner changes not transferred here. This documentation-only follow-up preserves all seven tested package input blobs. No fresh Mac execution, version-tag consumption, calibrated forecast, performance advantage or native release acceptance is claimed.
+
+## Portable analytics, priorities, and property-test promotion — December 23, 2026
+
+Base commit: `7422a9444d3d1216b627108d04dbf074ae537e53` (`MCAT-Lens-Open` `main`). Public laboratory source: `b753e90448a1643ee5098f0506d7ed9c66d38692` (`MCAT-Lens-Lab` `main`). Zero new dependencies, no changes to `Package.swift` or `prototype/Package.swift`, no Anki modules, and no planner optimization or atomic relocation repair transferred.
+
+Promoted scope:
+- Reused verbatim from Lab: `PracticeTrend.swift`, `PracticeTrendTests.swift`, `StudyPriorities.swift`, and `PlannerReliabilityPropertyTests.swift`.
+- Reused with neutral label edit (`"Circuit review"` replacing a commercial brand label in synthetic examples): `StudyPrioritiesTests.swift` and `LensDemo/main.swift`.
+- Selectively merged into `Core.swift` (preserving existing exact Wilson endpoints, `nextDurationEstimate` bounds, `plan(days:tasks:)` behavior, and `Benchmark` construction restriction): `ComponentEvidence`, `InterventionAssessment`, `interventionAssessment`, supporting explanation helpers, `intervention(...)` delegation, and explicit non-failable `public init`s for `Allocation`, `Remainder`, and `Plan`.
+- Added the two `interventionAssessment` regression tests to `CoreTests.swift`. Left `StudyDayPreview.swift` and `StudyDayPreviewTests.swift` untouched (preserving `proposedWarningsKeepEarlierDaysInOrderWithoutDuplicates`).
+
+### Correction to earlier local macOS SDK failure attribution
+
+An earlier December 23 local macOS note attributed a default-SDK build failure (`MacOSX.sdk` symlinked to `MacOSX27.3.sdk`) to an incompatible Command Line Tools compiler/SDK version pair (`swiftlang-6.4.4.3.15` vs `swiftlang-6.4.4.3.6`). Reproducing the default-SDK build without overriding `SDKROOT` showed the actual root error occurs first:
+
+```text
+error: unable to open output file '.../C/clang/ModuleCache/.../SwiftShims-34Y7EFZUGK4CR.pcm': 'Operation not permitted'
+error: could not build Objective-C module 'SwiftShims'
+error: failed to build module 'Swift'; this SDK is not supported by the compiler ...
+```
+
+The secondary Swift interface diagnostic is a misleading cascade triggered by the blocked default clang module cache. Providing writable scratch directories via `CLANG_MODULE_CACHE_PATH`, `SWIFTPM_MODULECACHE_OVERRIDE`, `TMPDIR`, `--scratch-path`, `--cache-path`, `--config-path`, and `--disable-sandbox` allowed the **default `MacOSX.sdk` (`MacOSX27.3.sdk`)** on Swift 6.4.4 (`arm64-apple-macosx27.4.0`) to build and pass cleanly with no `SDKROOT` override (first baseline check: 33/33 in 2 suites, 0.009 s).
+
+### Executed checks (arm64 macOS, Swift 6.4.4, default `MacOSX27.3.sdk`, writable scratch caches)
+
+| Check | Actual result |
+| --- | --- |
+| Root `swift test --package-path . --disable-sandbox -j 2` (with scratch cache env) | **70/70 test declarations in 5 suites passed** (0.036 s) |
+| Nested `swift test --package-path prototype --disable-sandbox -j 2` (with scratch cache env) | **70/70 test declarations in 5 suites passed** (0.036 s) |
+| `swift run --package-path . --disable-sandbox -j 2 LensDemo` | Exit 0; synthetic output with `"Circuit review"` |
+| External non-`@testable` `LensConsumer` (`swift run ... LensConsumer`) | Exit 0; README quick-start, preview example, explicit `Allocation`/`Remainder`/`Plan` construction, `validateStudyPlan`, `previewStudyDayChange`, `practiceTrend`, `studyPriorities`, existing analytics, and **21 representative `intervention` boundary parity cases** |
+| Negative `swiftc -typecheck` against `LensCore.swiftmodule` | Confirmed `Benchmark`, `InterventionAssessment`, `PracticeScopeTrend`, and `StudyPriority` fail to compile externally with `initializer is inaccessible due to 'internal' protection level` |
+
+Test declaration vs seeded scenario counts: the 70 executed `@Test` declarations comprise 24 in `CoreTests`, 11 in `StudyDayPreviewTests`, 20 in `PracticeTrendTests`, 12 in `StudyPrioritiesTests`, and 3 in `PlannerReliabilityPropertyTests`. Those 3 property test declarations execute **850 deterministic seeded scenarios** (500 planner legality/determinism cases, 100 mutated invalid-input cases, and 250 study-day preview cases). Zero planner defects were exposed against Open's unmodified greedy baseline.
+
+Limitations and pending checks: hosted `ubuntu-24.04` CI has not yet been executed on this promoted batch; semantic version tagging and post-`aa5e445` remote SwiftPM consumer verification remain open. Nonfatal macOS Command Line Tools warnings (`ld: warning: search path ... not found` and unwritable user-level SwiftPM security cache in sandbox) did not affect exit status. No calibrated prediction, educational efficacy, or performance superiority is claimed.

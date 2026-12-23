@@ -133,17 +133,17 @@
             <tr>
               <td><code>Allocation</code></td>
               <td><code>task: String</code>, <code>day: Int</code>, <code>minutes: Int</code></td>
-              <td><code>Codable, Equatable, Sendable</code>. One daily total per task placement.</td>
+              <td><code>Codable, Equatable, Sendable</code>. Explicit non-failable <code>public init</code>. One daily total per task placement.</td>
             </tr>
             <tr>
               <td><code>Remainder</code></td>
               <td><code>task: String</code>, <code>minutes: Int</code></td>
-              <td><code>Codable, Equatable, Sendable</code>. Explicitly reported unplaced minutes.</td>
+              <td><code>Codable, Equatable, Sendable</code>. Explicit non-failable <code>public init</code>. Explicitly reported unplaced minutes.</td>
             </tr>
             <tr>
               <td><code>Plan</code></td>
               <td><code>allocations: [Allocation]</code>, <code>unplaced: [Remainder]</code>, <code>warnings: [String]</code></td>
-              <td><code>Codable, Equatable, Sendable</code>.</td>
+              <td><code>Codable, Equatable, Sendable</code>. Explicit non-failable <code>public init</code>.</td>
             </tr>
             <tr>
               <td><code>PlanError</code></td>
@@ -163,7 +163,7 @@
       <p>Multi-day schedule with protected daily reservations, a full-rest day (day 1), and three synthetic tasks from <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/prototype/Sources/LensDemo/main.swift" rel="noopener noreferrer"><code>prototype/Sources/LensDemo/main.swift</code></a>:</p>
       <div class="code-wrap">
 <pre><code>let tasks = [
-    Task(id: "Kaplan circuits", minutes: 120, earliest: 0, deadline: 3, priority: 2),
+    Task(id: "Circuit review", minutes: 120, earliest: 0, deadline: 3, priority: 2),
     Task(id: "Practice", minutes: 100, earliest: 0, deadline: 4, priority: 3),
     Task(id: "Remediation", minutes: 60, earliest: 0, deadline: 4, priority: 4)
 ]
@@ -171,8 +171,8 @@ let days = (0..&lt;5).map {
     Day(index: $0, capacity: 150, reserved: $0 == 1 ? 0 : 60, rest: $0 == 1)
 }
 let result = try plan(days: days, tasks: tasks)
-// Day 0: Kaplan circuits — 90m
-// Day 2: Kaplan circuits — 30m
+// Day 0: Circuit review — 90m
+// Day 2: Circuit review — 30m
 // Day 2: Remediation — 60m
 // Day 3: Practice — 90m
 // Day 4: Practice — 10m</code></pre>
@@ -194,6 +194,7 @@ let result = try plan(days: days, tasks: tasks)
         <li><code>testProtectedShortfallAndRestReservationWarnings</code> — verifies warning messages for excess reservations and rest conflicts.</li>
         <li><code>testGreedyUnplacedDoesNotClaimInfeasibilityWhenWitnessExists</code> — ensures warnings never falsely claim infeasibility.</li>
       </ul>
+      <p>Seeded property tests in <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/prototype/Tests/LensCoreTests/PlannerReliabilityPropertyTests.swift" rel="noopener noreferrer"><code>PlannerReliabilityPropertyTests.swift</code></a> also exercise 500 planner legality/determinism cases and 100 mutated invalid-input cases against <code>plan(days:tasks:)</code>.</p>
 
       <div class="pager">
         <a href="install.html">

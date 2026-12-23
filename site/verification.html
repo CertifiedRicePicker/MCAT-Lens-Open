@@ -105,7 +105,13 @@
           <tbody>
             <tr>
               <td>Dec 23, 2026</td>
-              <td><code>ba7c8ac</code> (root &amp; nested packages + <code>LensDemo</code>)</td>
+              <td>Portable analytics &amp; reliability batch (base <code>7422a94</code>, Lab <code>b753e90</code>)</td>
+              <td>macOS arm64, Swift 6.4.4, default <code>MacOSX27.3.sdk</code>*</td>
+              <td><span class="status-pill pill-ok">70/70 passed</span> (both manifests, 5 suites, 850 seeded scenarios) + <code>LensDemo</code> exit 0 + local consumer (21 parity cases) + negative internal-init checks</td>
+            </tr>
+            <tr>
+              <td>Dec 23, 2026</td>
+              <td><code>ba7c8ac</code> (baseline root &amp; nested packages + <code>LensDemo</code>)</td>
               <td>macOS arm64, Swift 6.4.4, <code>MacOSX26.5.sdk</code>*</td>
               <td><span class="status-pill pill-ok">33/33 passed</span> (both manifests, 2 suites) + <code>LensDemo</code> exit 0</td>
             </tr>
@@ -142,7 +148,7 @@
           </tbody>
         </table>
       </div>
-      <p>*Local macOS note: In the Dec 23, 2026 verification environment, the default symlinked <code>MacOSX27.3.sdk</code> was built with <code>swiftlang-6.4.4.3.15</code> while the installed compiler was <code>swiftlang-6.4.4.3.6</code>, causing a Swift interface mismatch. Re-running with the co-installed <code>MacOSX26.5.sdk</code> succeeded cleanly (33/33 root &amp; nested, <code>LensDemo</code> exit 0). Clean default-SDK macOS verification remains open.</p>
+      <p>*Local macOS note (corrected Dec 23, 2026): An earlier failure on the default symlinked <code>MacOSX.sdk</code> (<code>MacOSX27.3.sdk</code>) was initially misattributed to a compiler/SDK version mismatch (<code>swiftlang-6.4.4.3.15</code> vs <code>swiftlang-6.4.4.3.6</code>). Reproducing the build without overriding <code>SDKROOT</code> showed the root cause is a blocked default clang module cache (<code>unable to open output file '.../C/clang/ModuleCache/.../SwiftShims-*.pcm': 'Operation not permitted'</code>), which cascades into that misleading Swift interface diagnostic. Supplying writable scratch module caches (<code>CLANG_MODULE_CACHE_PATH</code>, <code>SWIFTPM_MODULECACHE_OVERRIDE</code>, <code>TMPDIR</code>, <code>--scratch-path</code>, <code>--cache-path</code>, <code>--config-path</code>, <code>--disable-sandbox</code>) allowed the default <code>MacOSX27.3.sdk</code> to pass cleanly (baseline 33/33; promoted batch 70/70 on both manifests).</p>
 
       <h2>Known issues &amp; release readiness</h2>
       <div class="table-wrap">
@@ -201,9 +207,9 @@
 
       <h2>Remaining gaps</h2>
       <ul>
+        <li>Hosted <code>ubuntu-24.04</code> CI has not yet been executed on the Dec 23 portable analytics and reliability promotion batch.</li>
         <li>No semantic version tag or Swift Package Index listing has been published yet.</li>
         <li>No fresh remote SwiftPM consumer run has been executed against post-<code>aa5e445</code> commits on <code>main</code>.</li>
-        <li>Default-SDK macOS verification without overriding <code>SDKROOT</code> remains open.</li>
         <li>No formal performance benchmark, educational efficacy study, or independent human security audit has been completed.</li>
       </ul>
 

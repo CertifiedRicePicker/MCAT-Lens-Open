@@ -1,0 +1,114 @@
+[
+  {
+    "title": "Overview & Status",
+    "section": "Overview",
+    "url": "./",
+    "keywords": "mcat lens open lenscore swift library overview developer alpha status mit offline deterministic no ai",
+    "summary": "Dependency-free Swift library for deadline-aware task scheduling, plan validation, and descriptive learning analytics. Developer-alpha source preview; native app not on main."
+  },
+  {
+    "title": "Quick-Start Example & LensDemo Output",
+    "section": "Overview",
+    "url": "./#quick-start",
+    "keywords": "example lensdemo swift run task plan allocations unplaced quick start",
+    "summary": "Minimal non-MCAT scheduling example using LensCore.Task and verified synthetic LensDemo output."
+  },
+  {
+    "title": "Installation & Integration",
+    "section": "Getting Started",
+    "url": "install.html",
+    "keywords": "install swiftpm package.swift dependency revision pin macos linux toolchain swift 6",
+    "summary": "Requirements, local test commands, revision-pinned remote SwiftPM dependency snippet, and single-source repository layout."
+  },
+  {
+    "title": "Revision-Pinned SwiftPM Consumer",
+    "section": "Getting Started",
+    "url": "install.html#remote-consumer",
+    "keywords": "remote consumer swiftpm revision aa5e445 ba7c8ac package url version tag",
+    "summary": "Exact Package.swift snippet pinned to verified remote consumer revision aa5e445e61c79b0ee8055a2c7a3ca9c344ec85bb, plus note on current main HEAD."
+  },
+  {
+    "title": "Task Scheduling — plan(days:tasks:)",
+    "section": "API Reference",
+    "url": "scheduling.html",
+    "keywords": "plan day task allocation remainder planerror greedy deadline priority atomic splittable rest reserved",
+    "summary": "Deterministic deadline-aware greedy scheduler with capacity, protected reservations, full-rest days, priorities, and atomic/splittable tasks."
+  },
+  {
+    "title": "Scheduling Ordering & Conflict Rules",
+    "section": "API Reference",
+    "url": "scheduling.html#rules",
+    "keywords": "deadline priority atomic splittable ties empty day list conflict warning infeasible",
+    "summary": "How tasks are sorted, how conflicts are warned without removing protected work, empty-day handling, and greedy baseline limitations."
+  },
+  {
+    "title": "Plan Validation & Preview",
+    "section": "API Reference",
+    "url": "validation.html",
+    "keywords": "validatestudyplan previewstudydaychange studycommitment studydaychange studydaypreview conflict non-mutating",
+    "summary": "Check accepted plans against capacity and commitments, and preview day-capacity or rest changes without mutating accepted plans."
+  },
+  {
+    "title": "Earlier-Day Conflict Warnings",
+    "section": "API Reference",
+    "url": "validation.html#invariants",
+    "keywords": "earlier day warnings protectedworkonrestday protectedworkovercapacity deterministic order core-02",
+    "summary": "PR #8 backport preserves earlier-day rest and over-capacity warnings in deterministic order alongside empty-day round-trip invariants."
+  },
+  {
+    "title": "Descriptive Analytics",
+    "section": "API Reference",
+    "url": "analytics.html",
+    "keywords": "counts wilson95 rate combined percentagepointchange relativechange nextdurationestimate exam benchmark intervention",
+    "summary": "Weighted accuracy, exact-endpoint Wilson 95% intervals, percentage-point vs relative change, bounded duration estimates, exam benchmarks, and heuristic interventions."
+  },
+  {
+    "title": "Counts & Wilson 95% Intervals",
+    "section": "API Reference",
+    "url": "analytics.html#counts",
+    "keywords": "counts rate combined overflow wilson95 exact endpoints zero one binomial",
+    "summary": "Safe integer count combination, nil vs zero rates, and Wilson score intervals returning exact 0 and 1 boundary endpoints."
+  },
+  {
+    "title": "Duration Estimates & Relative Change",
+    "section": "API Reference",
+    "url": "analytics.html#changes",
+    "keywords": "relativechange percentagepointchange nextdurationestimate alpha overflow finite subnormal bounds core-01",
+    "summary": "Overflow-safe relativeChange returning nil for nonfinite results (CORE-01) and bounded exponential nextDurationEstimate."
+  },
+  {
+    "title": "Exam Benchmarks & Interventions",
+    "section": "API Reference",
+    "url": "analytics.html#benchmarks",
+    "keywords": "exam benchmark intervention conflicting duplicates same day core-05 descriptive prediction",
+    "summary": "Deterministic duplicate reconciliation for conflicting same-ID/day exams (CORE-05) and illustrative intervention rules."
+  },
+  {
+    "title": "AI Coding Agent Guide",
+    "section": "Reuse & Agents",
+    "url": "agents.html",
+    "keywords": "ai coding agent agents.md component map reuse extract invariants",
+    "summary": "Component lookup table, reuse rules, source/test entry points, invariants, and scope exclusions."
+  },
+  {
+    "title": "Verification Evidence & Limitations",
+    "section": "Project Info",
+    "url": "verification.html",
+    "keywords": "verification tests 33 30 27 23 19 macos linux ci github actions issues core-01 core-02 core-03 core-04 core-05 native-01",
+    "summary": "Test execution matrix across macOS arm64 and Linux toolchains, CI run links, known-issues index, and open verification gaps."
+  },
+  {
+    "title": "AI-Assisted Development Disclosure",
+    "section": "Project Info",
+    "url": "verification.html#ai-disclosure",
+    "keywords": "ai generated disclosure vibe coding provenance student maintainer audit",
+    "summary": "Honest disclosure of predominantly AI-generated development provenance and distinction from deterministic runtime behavior."
+  },
+  {
+    "title": "License, Contributing & Security",
+    "section": "Project Info",
+    "url": "verification.html#license",
+    "keywords": "mit license provenance contributing security conduct github issues pull requests",
+    "summary": "MIT license scope, zero external package dependencies, contribution guidelines, and private vulnerability reporting policy."
+  }
+]

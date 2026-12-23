@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installation &amp; Integration — LensCore | MCAT Lens Open</title>
+  <meta name="description" content="How to run LensCore tests locally, run the synthetic LensDemo CLI, and integrate LensCore as a revision-pinned SwiftPM dependency.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://certifiedricepicker.github.io/MCAT-Lens-Open/install.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Installation &amp; Integration — LensCore">
+  <meta property="og:description" content="Local Swift 6 test commands, revision-pinned SwiftPM consumer integration, and single-source repository layout for LensCore.">
+  <meta property="og:url" content="https://certifiedricepicker.github.io/MCAT-Lens-Open/install.html">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>try{var t=localStorage.getItem('lens-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="live-status" class="sr-only" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation">Menu</button>
+      <a class="brand" href="./">
+        <img class="brand-mark" src="assets/icon.svg" alt="" width="26" height="26">
+        <span>MCAT Lens Open</span>
+        <span class="brand-tag">Alpha Source</span>
+      </a>
+      <div class="header-spacer"></div>
+      <div class="header-actions">
+        <button type="button" id="search-open" class="icon-btn search-trigger" aria-haspopup="dialog" aria-expanded="false" aria-controls="search-backdrop" aria-label="Search documentation">
+          <span class="search-btn-left">
+            <svg class="btn-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg>
+            <span class="search-label">Search docs…</span>
+          </span>
+          <span class="kbd" aria-hidden="true">/</span>
+        </button>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to dark theme" aria-pressed="false">
+          <span class="theme-label">Dark</span>
+        </button>
+        <a class="icon-btn github-btn" href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open" rel="noopener noreferrer" aria-label="MCAT-Lens-Open on GitHub">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.55v-2.16c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.42.36.79 1.07.79 2.16v3.2c0 .3.21.66.8.55A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          <span class="github-label">GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="Search documentation" data-open="false">
+    <div class="search-dialog">
+      <div class="search-bar">
+        <label for="search-input" class="sr-only">Search documentation</label>
+        <input id="search-input" class="search-input" type="search" placeholder="Search APIs, guides, limits…" autocomplete="off">
+        <button type="button" id="search-close" class="icon-btn" aria-label="Close search">Esc</button>
+      </div>
+      <ul id="search-results" class="search-results" role="list"></ul>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar" aria-label="Documentation navigation" data-open="false">
+      <nav aria-label="Sections">
+        <div class="nav-group">
+          <p class="nav-group-label">Getting Started</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="./">Overview &amp; Status</a></li>
+            <li><a class="nav-link" href="install.html" aria-current="page">Installation &amp; Integration</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <p class="nav-group-label">API Reference</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="scheduling.html">Task Scheduling</a></li>
+            <li><a class="nav-link" href="validation.html">Plan Validation &amp; Preview</a></li>
+            <li><a class="nav-link" href="analytics.html">Descriptive Analytics</a></li>
+          </ul>
+        </div>
+        <div class="nav-group">
+          <p class="nav-group-label">Reuse &amp; Trust</p>
+          <ul class="nav-list">
+            <li><a class="nav-link" href="agents.html">AI Coding Agent Guide</a></li>
+            <li><a class="nav-link" href="verification.html">Verification &amp; Disclosures</a></li>
+          </ul>
+        </div>
+      </nav>
+    </aside>
+
+    <main id="main" class="content">
+      <p class="eyebrow">Getting Started</p>
+      <h1>Installation &amp; Integration</h1>
+      <p class="lead">LensCore uses Swift Package Manager with zero external dependencies. No API keys, databases, or network services are required at runtime.</p>
+
+      <h2>Requirements</h2>
+      <ul>
+        <li><strong>Swift tools version:</strong> <code>6.0</code> or later with Swift Testing support.</li>
+        <li><strong>Declared Apple platform:</strong> <code>.macOS(.v14)</code> in both package manifests.</li>
+        <li><strong>Linux support:</strong> Historically exercised on Ubuntu / x86_64 Linux with Swift 6.2.1 and Swift 6.4.3 (and permanently wired via GitHub Actions on <code>ubuntu-24.04</code>).</li>
+        <li><strong>macOS status:</strong> Tested locally on arm64 macOS with Swift 6.4.4 using <code>MacOSX26.5.sdk</code> (default <code>MacOSX27.3.sdk</code> in that environment had a local Command Line Tools compiler/SDK mismatch; see <a href="verification.html">verification details</a>).</li>
+      </ul>
+
+      <h2>Run locally from a checkout</h2>
+      <p>Clone the public repository and execute tests and the synthetic CLI demo from the repository root:</p>
+      <div class="code-wrap">
+<pre><code>git clone https://github.com/CertifiedRicePicker/MCAT-Lens-Open.git
+cd MCAT-Lens-Open
+
+swift --version
+swift package describe
+swift test --disable-xctest -j 4
+swift run LensDemo</code></pre>
+      </div>
+      <p>Use <code>swift test -j 4</code> if your toolchain supports Swift Testing without <code>--disable-xctest</code>. To also exercise the nested compatibility manifest:</p>
+      <div class="code-wrap">
+<pre><code>swift test --package-path prototype --disable-xctest -j 4</code></pre>
+      </div>
+
+      <h2 id="remote-consumer">Using LensCore from another Swift package</h2>
+      <p>Because no semantic version tag exists yet, pin an exact Git commit revision rather than tracking a moving branch. The manifest below matches the exact example in <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/docs/LENSCORE.md#using-lenscore-from-another-swift-package" rel="noopener noreferrer"><code>docs/LENSCORE.md</code></a>:</p>
+      <div class="code-wrap">
+<pre><code>// swift-tools-version: 6.0
+import PackageDescription
+
+let package = Package(
+    name: "LensConsumer",
+    platforms: [.macOS(.v14)],
+    dependencies: [
+        .package(url: "https://github.com/CertifiedRicePicker/MCAT-Lens-Open.git",
+                 revision: "aa5e445e61c79b0ee8055a2c7a3ca9c344ec85bb")
+    ],
+    targets: [
+        .executableTarget(name: "LensConsumer", dependencies: [
+            .product(name: "LensCore", package: "MCAT-Lens-Open")
+        ])
+    ]
+)</code></pre>
+      </div>
+
+      <div class="callout">
+        <p><strong>Revision note:</strong> Commit <code>aa5e445e61c79b0ee8055a2c7a3ca9c344ec85bb</code> is the exact revision verified by a hosted remote SwiftPM consumer on Ubuntu 24.04 / Swift 6.4.3 (<a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Lab/actions/runs/49491116447" rel="noopener noreferrer">run 49491116447</a>). Later commits on <code>main</code> up to <code>ba7c8acc589f02854673b117c7db692db755f1ea</code> add duration-estimator bounds, exact Wilson 0/1 endpoints, earlier-day preview conflict warnings, and permanent pull-request CI, which were tested locally and via repository CI rather than through a fresh remote consumer run.</p>
+      </div>
+
+      <p>Put the <a href="./#quick-start">quick-start example</a> into <code>Sources/LensConsumer/main.swift</code> and run <code>swift run LensConsumer</code> with a network-capable Swift 6 toolchain.</p>
+
+      <h2>Local path dependency alternative</h2>
+      <p>If you already checked out the repository locally, point SwiftPM to the checkout path instead of fetching over HTTPS:</p>
+      <div class="code-wrap">
+<pre><code>dependencies: [
+    .package(path: "../MCAT-Lens-Open")
+]</code></pre>
+      </div>
+      <p>When using a local path dependency, SwiftPM derives the package identity from the checkout directory name (for example, <code>mcat-lens-open</code> for a normal clone).</p>
+
+      <h2>Single-source repository layout</h2>
+      <p>Root <code>Package.swift</code> and nested <code>prototype/Package.swift</code> share the same source and test directories—there is no duplicated implementation:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Path</th>
+              <th scope="col">Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Package.swift</code></td>
+              <td>Root SwiftPM manifest exposing library <code>LensCore</code> and executable <code>LensDemo</code></td>
+            </tr>
+            <tr>
+              <td><code>prototype/Package.swift</code></td>
+              <td>Nested compatibility manifest referencing the same targets</td>
+            </tr>
+            <tr>
+              <td><code>prototype/Sources/LensCore/Core.swift</code></td>
+              <td>Scheduling (<code>plan</code>) and descriptive analytics APIs</td>
+            </tr>
+            <tr>
+              <td><code>prototype/Sources/LensCore/StudyDayPreview.swift</code></td>
+              <td><code>validateStudyPlan</code>, <code>previewStudyDayChange</code>, and commitment/preview types</td>
+            </tr>
+            <tr>
+              <td><code>prototype/Sources/LensDemo/main.swift</code></td>
+              <td>Runnable synthetic CLI example</td>
+            </tr>
+            <tr>
+              <td><code>prototype/Tests/LensCoreTests/</code></td>
+              <td>Swift Testing suites (<code>CoreTests.swift</code>, <code>StudyDayPreviewTests.swift</code>)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Naming &amp; license checklist</h2>
+      <ul>
+        <li>Qualify <code>LensCore.Task</code> when Swift concurrency's <code>Task</code> is also in scope.</li>
+        <li>Keep the MIT copyright and permission notices from <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/LICENSE" rel="noopener noreferrer">LICENSE</a> where required.</li>
+        <li>No semantic version tag exists yet, so Swift Package Index tag-based versioning is not yet configured. See <a href="verification.html">verification &amp; open gaps</a>.</li>
+      </ul>
+
+      <div class="pager">
+        <a href="./">
+          <span class="pager-dir">Previous</span>
+          <span class="pager-title">← Overview &amp; Status</span>
+        </a>
+        <a href="scheduling.html">
+          <span class="pager-dir">Next</span>
+          <span class="pager-title">Task Scheduling →</span>
+        </a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>MIT License · Copyright (c) 2026 MCAT Lens contributors · No analytics or trackers on this site.</span>
+      <nav class="footer-links" aria-label="Repository links">
+        <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open" rel="noopener noreferrer">Repository</a>
+        <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/LICENSE" rel="noopener noreferrer">License</a>
+        <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/CONTRIBUTING.md" rel="noopener noreferrer">Contributing</a>
+        <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/SECURITY.md" rel="noopener noreferrer">Security</a>
+        <a href="https://github.com/CertifiedRicePicker/MCAT-Lens-Open/blob/main/AGENTS.md" rel="noopener noreferrer">AGENTS.md</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
+</body>
+</html>
